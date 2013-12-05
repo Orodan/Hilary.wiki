@@ -11,7 +11,7 @@ In addition to this, OAE Blue Jay also brings a wide range of usability improvem
 
 **High-fidelity previews**
 
-Prior to OAE Blue Jay, the Document Previewer converted the pages inside of a rich documents to images. While it produced picture-perfect previews, it had some drawbacks:
+Prior to OAE Blue Jay, the Document Previewer converted the pages inside of a rich document to images. While it produced picture-perfect previews, it had some drawbacks:
 
 * Generating image-based previews takes significantly longer
 * Image-based previews are large in file-size, degrading the document browsing experience
