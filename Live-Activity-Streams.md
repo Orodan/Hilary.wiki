@@ -195,5 +195,6 @@ Add the following to the tenant server
             proxy_pass http://tenantworkers;
             proxy_redirect off;
             proxy_buffering off;
+            proxy_read_timeout 3600;
         }
 ```
