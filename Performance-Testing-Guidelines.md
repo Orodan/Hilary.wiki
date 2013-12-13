@@ -76,10 +76,19 @@ Loading:
 
 It's important that the dataload ends without any errors. If some users, groups or content failed to be created you will end up with a bunch of `400`'s in the tsung tests which makes them hard to read/interpret.
 
+Depending on what you're testing, you might want to clear the data out of RabbitMQ as well.
+ * Stop the app servers: `mco service hilary stop -W oaeservice::hilary`
+ * Reset RabbitMQ: `rabbitmqctl stop_app && rabbitmqctl reset && rabbitmqctl start_app`
+ * Start a (single!) app server: `mco service hilary start -I app0` (might want to check the logs on app0 if everything started up fine
+ * Start all the app servers: `mco service hilary start -W oaeservice::hilary`
+
 Now that your data is in cassandra, its a good idea to take a backup of it so we can restore it for the next test.
 
-## Restoring a cassandra backup
+## Taking a cassandra backup
+ TODO: See http://www.datastax.com/docs/1.0/operations/backup_restore for now
 
+## Restoring a cassandra backup
+ TODO: See http://www.datastax.com/docs/1.0/operations/backup_restore for now
 
 ## Generating a tsung test
 Once your data has been generated/loaded you can generate a tsung test with [node-oae-tsung](https://github.com/oaeproject/node-oae-tsung) which should be at /opt/node-oae-tsung.
