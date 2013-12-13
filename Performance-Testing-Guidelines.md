@@ -1,4 +1,4 @@
-# Environment setup
+## Environment setup
 
 Setting an entire environment up from scratch can be done with [oae-provisioning](https://github.com/oaeproject/oae-provisioning), [slapchop](https://github.com/mrvisser/slapchop) and [fabric](http://docs.fabfile.org/en/1.8/):
 ```
@@ -13,7 +13,7 @@ From the puppet master machine:
 mco service puppet stop
 ```
 
-# Environment sanity-checks
+## Environment sanity-checks
 
 Before you start loading data and running tests, it's usually a good idea to see if the environment is well balanced. A quick and easy way to check that is to ssh into the machines and run a [sysbench](http://sysbench.sourceforge.net/docs/#cpu_mode) test:
 
@@ -59,7 +59,7 @@ slapchop -d performance destroy -i app0 -i app2 -i activity1
 fab "provision_machines:performance,app0;app2;activity1"
 ```
 
-# Generating/loading the data
+## Generating/loading the data
 If you're start from a fresh environment you need to generate and load data.
 If you've already done a dataload and are following this guide, you can restore a backup in cassandra and start from there
 Data can be generated with OAE-model-loader. Ensure you have all the [user pictures, group pictures, ...](https://s3.amazonaws.com/oae-performance-files/model-loader-data.tar.gz)
@@ -78,10 +78,10 @@ It's important that the dataload ends without any errors. If some users, groups 
 
 Now that your data is in cassandra, its a good idea to take a backup of it so we can restore it for the next test.
 
-# Restoring a cassandra backup
+## Restoring a cassandra backup
 
 
-# Generating a tsung test
+## Generating a tsung test
 Once your data has been generated/loaded you can generate a tsung test with [node-oae-tsung](https://github.com/oaeproject/node-oae-tsung) which should be at /opt/node-oae-tsung.
 
 ```
@@ -90,7 +90,7 @@ node main.js -s /opt/OAE-model-loader/scripts -b 10 -o ./name-of-feature-you-are
 
 That should give you a directory at `/opt/node-oae-tsung/name-of-feature-you-are-testing` with the `tsung.xml` and the properly formatted csv files that tsung can use.
 
-# Running a tsung test
+## Running a tsung test
 
 ```
 cd /opt/node-oae-tsung/name-of-feature-you-are-testing
@@ -99,9 +99,9 @@ nohup tsung -f tsung.xml -l /usr/share/nginx/www/name-of-feature-you-are-testing
 
 
 
-# General tips
+## General tips
 
-## Cleaning cassandra data
+### Cleaning cassandra data
 From the puppet master node:
 ```
 mco service dse stop -W oaeservice::hilary::dse
