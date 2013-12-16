@@ -80,12 +80,6 @@ Loading:
 
 It's important that the dataload ends without any errors. If some users, groups or content failed to be created you will end up with a bunch of `400`'s in the tsung tests which makes them hard to read/interpret.
 
-Depending on what you're testing, you might want to clear the data out of RabbitMQ as well.
- * Stop the app/activity/pp servers from puppet master: `mco service hilary stop -W oaeservice::hilary`
- * Reset RabbitMQ from mq0: `rabbitmqctl stop_app && rabbitmqctl reset && rabbitmqctl start_app`
- * Start a (single!) app server: `mco service hilary start -I app0` (might want to check the logs on app0 if everything started up fine. We start a single app server because each app server will try and create queues on startup and you can get otherwise get concurrency issues
- * Start all the app servers: `mco service hilary start -W oaeservice::hilary`
-
 Now that your data is in Cassandra, its a good idea to take a backup of it so we can restore it for the next test.
 
 ## Taking a cassandra backup
@@ -94,23 +88,24 @@ Now that your data is in Cassandra, its a good idea to take a backup of it so we
 ## Restoring a cassandra backup
  TODO: See http://www.datastax.com/docs/1.0/operations/backup_restore for now
 
-## Generating a tsung test
-Once your data has been generated/loaded you can generate a tsung test with [node-oae-tsung](https://github.com/oaeproject/node-oae-tsung) which should be at /opt/node-oae-tsung.
+## Pre-tests
 
-```
-node main.js -s /opt/OAE-model-loader/scripts -b 10 -o ./name-of-feature-you-are-testing
-```
+ * Stop the app/activity/pp servers from puppet master: `mco service hilary stop -W oaeservice::hilary`
+RabbitMQ:
+ * Reset RabbitMQ from mq0: `rabbitmqctl stop_app && rabbitmqctl reset && rabbitmqctl start_app`
 
-That should give you a directory at `/opt/node-oae-tsung/name-of-feature-you-are-testing` with the `tsung.xml` and the properly formatted csv files that tsung can use.
+Clean the ActivityStreams CF in Cassandra:
+ * Truncate the ActivityStreams CF: `cqlsh -2; use oae; truncate ActivityStreams;`
+ * Stop Cassandra: `fab -H db0,db1,db2 -P -- service dse stop`
+ * Trash the commitlogs and saved caches: `fab -H db0,db1,db2 -P -- rm -rf /var/lib/cassandra/*` (note the `*` removing the entire /var/lib/cassandra will cause permission issues when starting cassandra back up)
+ * Start Cassandra: `fab -H db0,db1,db2 -P -- service dse start
 
-## Running a tsung test
+Redis data:
+ * `fab -H cache0,activity-cache0 -P -- redis-cli flushdb
 
-```
-cd /opt/node-oae-tsung/name-of-feature-you-are-testing
-nohup tsung -f tsung.xml -l /usr/share/nginx/www/name-of-feature-you-are-testing start &
-```
-
-
+Restart:
+ * Start a (single!) app server: `mco service hilary start -I app0` (might want to check the logs on app0 if everything started up fine. We start a single app server because each app server will try and create queues on startup and you can get otherwise get concurrency issues
+ * Start all the app servers: `mco service hilary start -W oaeservice::hilary`
 
 ## General tips
 
@@ -144,4 +139,20 @@ service dse start
 Might be best to restart opscenterd (from the monitor machine)
 ```
 service opscenterd restart
+```
+
+## Generating a tsung test
+Once your data has been generated/loaded you can generate a tsung test with [node-oae-tsung](https://github.com/oaeproject/node-oae-tsung) which should be at /opt/node-oae-tsung.
+
+```
+node main.js -s /opt/OAE-model-loader/scripts -b 10 -o ./name-of-feature-you-are-testing
+```
+
+That should give you a directory at `/opt/node-oae-tsung/name-of-feature-you-are-testing` with the `tsung.xml` and the properly formatted csv files that tsung can use.
+
+## Running a tsung test
+
+```
+cd /opt/node-oae-tsung/name-of-feature-you-are-testing
+nohup tsung -f tsung.xml -l /usr/share/nginx/www/name-of-feature-you-are-testing start &
 ```
