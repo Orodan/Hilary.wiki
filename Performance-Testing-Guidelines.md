@@ -145,10 +145,28 @@ service opscenterd restart
 Once your data has been generated/loaded you can generate a tsung test with [node-oae-tsung](https://github.com/oaeproject/node-oae-tsung) which should be at /opt/node-oae-tsung.
 
 ```
-node main.js -s /opt/OAE-model-loader/scripts -b 10 -o ./name-of-feature-you-are-testing
+node main.js -s /opt/OAE-model-loader/scripts -b 10 -o ./name-of-feature-you-are-testing -a baseline.json
 ```
 
 That should give you a directory at `/opt/node-oae-tsung/name-of-feature-you-are-testing` with the `tsung.xml` and the properly formatted csv files that tsung can use.
+
+The `baseline.json` file contains (among others) the arrival rates that will be used in tsung. Generally, we have 2 setups. When you're trying to find the breaking point of the application it's usually a good idea to do this in waves. ie:
+ * arrival rate of 5 users/s for 10 minutes
+ * arrival rate of 0.1 users/s for 10 minutes (cool down phase)
+ * arrival rate of 5.5 users/s for 10 minutes
+ * arrival rate of 0.1 users/s for 10 minutes (cool down phase)
+ * arrival rate of 6 users/s for 10 minutes
+ * arrival rate of 0.1 users/s for 10 minutes (cool down phase)
+ * arrival rate of 6.5 users/s for 10 minutes
+ * arrival rate of 0.1 users/s for 10 minutes (cool down phase)
+...
+
+The cool down phases are there to allow the system some time to catch up with users from the previous phase.
+
+If you're trying to compare a feature against master (baseline), it might be easier to have one big phase that stretches 2 hours with a constant arrival rate:
+ * arrival rate of 5 users/s for 2 hours
+
+The answers.json file also includes which hosts should be monitored with munin.
 
 ## Running a tsung test
 
