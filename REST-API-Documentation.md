@@ -40,5 +40,7 @@
 
 Example:
 
-`~$ curl -F tenantAlias=cam -F forceProfileUpdate=false -F authenticationStrategy=local -F file=@csv-file-name.csv https://admin.oaeproject.org`
+```
+~$ curl -F tenantAlias=cam -F forceProfileUpdate=false -F authenticationStrategy=local -F file=@csv-file-name.csv https://admin.oaeproject.org
+```
 
