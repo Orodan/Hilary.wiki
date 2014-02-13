@@ -41,7 +41,6 @@
 Example:
 
 ```
-
 # Get a session cookie
 ~$ ADMIN_COOKIE=$(curl -s -e "/" --cookie-jar - -d"username=<username>" -d"password=<password>" http://https://admin.oaeproject.org/api/auth/login | grep connect.sess | cut -f 7)
 
