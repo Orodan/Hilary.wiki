@@ -12,5 +12,6 @@
         * [Tenants API](https://github.com/oaeproject/Hilary/wiki/Tenants-API)
         * [Visibility Matrices](https://github.com/oaeproject/Hilary/wiki/Visibility-Matrices)
     * [Clustering](https://github.com/oaeproject/Hilary/wiki/Clustering) (draft)
+    * REST API Documentation
 * Proposals
     * [Live Activity Streams](https://github.com/oaeproject/Hilary/wiki/Live-Activity-Streams) (Push Notifications)
