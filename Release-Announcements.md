@@ -1,4 +1,4 @@
-### OAE Cardinal (4 - January/February 2014)
+### OAE Cardinal (Version 4 - January/February 2014)
 
 The Apereo Open Academic Environment (OAE) project team is pleased to announce the fourth major release of the Apereo Open Academic Environment; OAE Cardinal or OAE 4. In fact, the team has been so busy that 9 different releases have already taken place under the Cardinal umbrella, which means that the latest version is 4.3.0.
 
