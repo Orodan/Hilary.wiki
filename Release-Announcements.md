@@ -12,7 +12,7 @@ Prior to OAE Cardinal, it was necessary to refresh the page to see any changes t
 
 The introduction of push notifications addresses this in a very seamless way, providing real-time UI updates for activity relevant to the user or activity happening in the context the user is currently looking at. Some examples of push notifications in action can be seen in our [Push Notifications screencast](http://www.youtube.com/watch?v=e3MuESBXSIU).
 
-Push notifications uses websockets under the hood to push updates to the browser, which is a technological foundation that will be useful for many other features. Performance testing these push notifications turned out to be quite a challenge because of the readiness of performance testing tools for this, but we're pleased to say that we've been able to contribute significantly to the websocket support of Tsung, our performance testing tool of choice.
+Push notifications use websockets under the hood to push updates to the browser, which is a technological foundation that will be useful for many other features. Performance testing these push notifications turned out to be quite a challenge because of the readiness of performance testing tools for this, but we're pleased to say that we've been able to contribute significantly to the websocket support of Tsung, our performance testing tool of choice.
 
 **OAuth**
 
