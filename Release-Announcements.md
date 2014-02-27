@@ -8,11 +8,11 @@ OAE Cardinal's main new feature is push notifications, providing real-time UI up
 
 **Push notifications**
 
-Prior to OAE Cardinal, it was necessary to refresh the page to see any changes that have happened since the page was loaded, which caused people to not immediately notice changes or be able to react to new activity straight away. User testing and user feedback also showed that people almost expected immediate updates to be part of a collaborative system like OAE.
+Prior to OAE Cardinal, it was necessary to refresh the page to see any changes that have happened since the page was loaded, which caused people to not immediately notice changes or be able to react to new activity. User testing and user feedback also showed that people almost expected immediate updates to be part of a collaborative system like OAE.
 
 The introduction of push notifications addresses this in a very seamless way, providing real-time UI updates for activity relevant to the user or activity happening in the context the user is currently looking at. Some examples of push notifications in action can be seen in our [Push Notifications screencast](http://www.youtube.com/watch?v=e3MuESBXSIU).
 
-Push notifications use websockets under the hood to push updates to the browser, which is a technological foundation that will be useful for many other features. Performance testing these push notifications turned out to be quite a challenge because of the readiness of performance testing tools for this, but we're pleased to say that we've been able to contribute significantly to the websocket support of Tsung, our performance testing tool of choice.
+Push notifications use websockets under the hood to push updates to the browser, which is a technological foundation that will be useful for many other features to come. Performance testing these push notifications turned out to be quite a challenge because of the websocket readiness of performance testing tools, but we're pleased to say that we've been able to contribute significantly to the websocket support of Tsung, our performance testing tool of choice.
 
 **OAuth**
 
@@ -27,13 +27,13 @@ OAE Cardinal now has complete translations for the following new languages:
 
 **Activity feed improvements**
 
-A number of activity feed improvements have been added to the OAE Cardinal release. Thanks to push notifications, activity feeds will now immediately reflect any actions taken by the current user. For example, this means that files uploaded will be shown in the activity feed straight away, without having to refresh the page, dramatically improving the navigational experience.
+A number of activity feed improvements have been added to the OAE Cardinal release. Thanks to push notifications, activity feeds will now immediately reflect any actions taken by the current user. For example, files uploaded will be shown in the activity feed straight away, without having to refresh the page, dramatically improving the navigational experience.
 
 Improvements have also been made to the number of activities that show in your activity feed from people you follow. Any private items that the current user is not involved in, will no longer be surfaced. Even though those items were correctly not accessible when clicking through, it removes the potential of exposing something and reduces the amount of activity updates received.
 
 **Email throttling**
 
-A number of precautions have been put in place to avoid that people receive too many email notifications for actions taking place in the system. This is only the first step in a number of improvements that will be made to rationalise the OAE email notification behaviour, including the introduction of email notification preferences and aggregation.
+A number of precautions have been put in place to avoid people receiving too many email notifications for actions taking place in the system. This is only the first step in a number of improvements that will rationalise the OAE email notification behaviour further down the line, including the introduction of email notification preferences and aggregation.
 
 **Caching improvements**
 
