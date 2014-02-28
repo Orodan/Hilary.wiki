@@ -14,11 +14,27 @@ Links to Vimeo videos will embed the video:
 
 **Flickr**
 
+Links to Flickr images will embed the image:
+
+![Flickr embedding](http://oaeproject.org/static/blog-assets/oembed/flickr.png)
+
 **Slideshare**
+
+Links to Slideshare presentations will embed the presentation:
+
+![Slideshare embedding](http://oaeproject.org/static/blog-assets/oembed/slideshare.png)
 
 **Pinterest**
 
+Links to Pinterest images will embed the image:
+
+![Pinterest embedding](http://oaeproject.org/static/blog-assets/oembed/pinterest.png)
+
 **Instagram**
+
+Links to Instagram images will embed the image:
+
+![Instagram embedding](http://oaeproject.org/static/blog-assets/oembed/instagram.png)
 
 **Scribd**
 
