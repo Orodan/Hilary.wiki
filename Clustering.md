@@ -12,6 +12,6 @@ The OAE team has contributed a Cassandra storage driver that is now shipped with
 
 Etherpad doesn't support clustering natively, so we distribute individual collabdoc content items to dedicated pads randomly. The following components come into play:
 
-`config.js`: The config.js file has a config.etherpad property which defines an array of hosts. The **ordering** of the hosts in this list defines its numeric index in the cluster. We have an example puppet template of a [production config.js for reference](https://github.com/oaeproject/puppet-hilary/blob/master/modules/hilary/templates/config.js.erb#L361).
+`config.js`: The config.js file has a config.etherpad property which defines an array of hosts. The **ordering** of the hosts in this list defines its numeric index in the cluster. We have an example puppet template of a [production config.js for reference](https://github.com/oaeproject/puppet-hilary/blob/master/modules/hilary/templates/config.js.erb#L388).
 
 `nginx.conf`: In your nginx (or http reverse-proxy) configuration, you'll need to provide a location block to proxy to each of these servers individually. An example nginx.conf template that has these blocks is available in the [project team puppet configurations](https://github.com/oaeproject/puppet-hilary/blob/master/modules/nginx/templates/user_tenant_nginx.conf.erb#L233).
