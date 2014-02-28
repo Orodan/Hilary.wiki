@@ -4,13 +4,13 @@ Links added to Apereo OAE will by default be embedded in the content profile pag
 
 Links to Youtube videos will embed the video:
 
-![Youtube embedding](http://i.imgur.com/q0TtXwC.jpg)
+![Youtube embedding](http://oaeproject.org/static/blog-assets/oembed/youtube.png)
 
 **Vimeo**
 
 Links to Vimeo videos will embed the video:
 
-![Vimeo embedding](http://i.imgur.com/f2DZyjq.png)
+![Vimeo embedding](http://oaeproject.org/static/blog-assets/oembed/vimeo.png)
 
 **Flickr**
 
@@ -49,4 +49,3 @@ Links to Vimeo videos will embed the video:
 **Twitgoocom**
 
 **Twitpic**
-
