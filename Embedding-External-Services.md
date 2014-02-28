@@ -7,22 +7,46 @@ Links to Youtube videos will embed the video:
 ![Youtube embedding](http://i.imgur.com/q0TtXwC.jpg)
 
 **Vimeo**
+
+Links to Vimeo videos will embed the video:
+
+[!Vimeo embedding](http://i.imgur.com/f2DZyjq.png)
+
 **Flickr**
+
 **Slideshare**
+
 **Pinterest**
+
 **Instagram**
+
 **Scribd**
+
 **Ted**
+
 **Speakerdeck**
+
 **Blip**
+
 **Dailymotion**
+
 **Deviantart**
+
 **Dribble**
+
 **Hulu**
+
 **Ifixit**
+
 **Imgly**
+
 **Pastebin**
+
 **Prezi**
+
 **Soundcloud**
+
 **Twitgoocom**
+
 **Twitpic**
+
