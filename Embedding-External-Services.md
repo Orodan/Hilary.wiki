@@ -10,7 +10,7 @@ Links to Youtube videos will embed the video:
 
 Links to Vimeo videos will embed the video:
 
-[!Vimeo embedding](http://i.imgur.com/f2DZyjq.png)
+![Vimeo embedding](http://i.imgur.com/f2DZyjq.png)
 
 **Flickr**
 
