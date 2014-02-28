@@ -92,10 +92,24 @@ Links to Imgly images will embed the image:
 
 **Pastebin**
 
+Links to Pastebin pastes will embed the paste:
+
+![Pastebin embedding](http://oaeproject.org/static/blog-assets/oembed/pastebin.png)
+
 **Prezi**
+
+Links to Prezi presentations will embed the presentation:
+
+![Prezi embedding](http://oaeproject.org/static/blog-assets/oembed/prezi.png)
 
 **Soundcloud**
 
-**Twitgoocom**
+Links to Soundcloud songs will embed the song:
+
+![Soundcloud embedding](http://oaeproject.org/static/blog-assets/oembed/soundcloud.png)
 
 **Twitpic**
+
+Links to Twitpic images will embed the image:
+
+![Twitpic embedding](http://oaeproject.org/static/blog-assets/oembed/twitpic.png)
