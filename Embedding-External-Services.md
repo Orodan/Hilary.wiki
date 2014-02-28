@@ -38,9 +38,21 @@ Links to Instagram images will embed the image:
 
 **Scribd**
 
-**Ted**
+Links to Scribd documents or books will embed the document or book:
+
+![Scribd embedding](http://oaeproject.org/static/blog-assets/oembed/scribd.png)
+
+**TED**
+
+Links to TED talks will embed the video of the talk:
+
+![TED embedding](http://oaeproject.org/static/blog-assets/oembed/ted.png)
 
 **Speakerdeck**
+
+Links to Speaker Deck presentations will embed the presentation:
+
+![Speakerdeck embedding](http://oaeproject.org/static/blog-assets/oembed/speakerdeck.png)
 
 **Blip**
 
