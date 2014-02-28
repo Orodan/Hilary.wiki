@@ -56,17 +56,39 @@ Links to Speaker Deck presentations will embed the presentation:
 
 **Blip**
 
+Links to Blip.tv videos will embed the video:
+
+![Blip embedding](http://oaeproject.org/static/blog-assets/oembed/blip.png)
+
 **Dailymotion**
+
+Links to Dailymotion videos will embed the video:
+
+![Dailymotion embedding](http://oaeproject.org/static/blog-assets/oembed/dailymotion.png)
 
 **Deviantart**
 
+Links to Deviantart images will embed the image:
+
+![Deviantart embedding](http://oaeproject.org/static/blog-assets/oembed/deviantart.png)
+
 **Dribble**
+
+Links to Dribble images will embed the image:
+
+![Dribble embedding](http://oaeproject.org/static/blog-assets/oembed/dribble.png)
 
 **Hulu**
 
-**Ifixit**
+Links to Hulu shows will embed the show:
+
+![Hulu embedding](http://oaeproject.org/static/blog-assets/oembed/hulu.png)
 
 **Imgly**
+
+Links to Imgly images will embed the image:
+
+![Imgly embedding](http://oaeproject.org/static/blog-assets/oembed/imgly.png)
 
 **Pastebin**
 
