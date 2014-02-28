@@ -258,9 +258,11 @@ The in-memory aggregate keys expire after a configurable amount of time (see con
 
 For performance analysis, see [this github issue](https://github.com/sakaiproject/Hilary/pull/351). After performance improvements were made, the result of pushing in 4 batches of data (4000 users, 8000 goups and 20,000 content items), with 3 xsmall activity nodes and one 8Gb Redis server, we had a max throughput of 1500 routed activities per second, and Redis hit an upper memory consumption of 4Gb. The same test with 6 activity nodes was 2500+ routed activities per second, same memory footprint.
 
-# Activity Gloassary
+# Activity Glossary
 
 Here is a glossary of known activities. This will probably become out-dated in no time:
+
+### Content
 
 <table>
   <thead>
@@ -284,40 +286,49 @@ Here is a glossary of known activities. This will probably become out-dated in n
       <td>Content Members
       <td>:white_check_mark:
     <tr>
-      <td>User uploads a new version of a file
-      <td>content-revision
-      <td>user
-      <td>content
-      <td>:x:
-      <td>object
-      <td>:x:
-      <td>:x:
-    <tr>
       <td>User updates content details
       <td>content-update
       <td>user
       <td>content
       <td>:x:
       <td>object
-      <td>:x:
-      <td>:x:
+      <td>Content Managers
+      <td>:white_check_mark:
     <tr>
       <td>User updates the visibility of content
       <td>content-update-visibility
       <td>user
-      <td>contnet
+      <td>content
       <td>:x:
       <td>:x:
-      <td>:x:
+      <td>Content Managers
       <td>:x:
     <tr>
-      <td>User shares content item
-      <td>content-share
+      <td>User uploads a new version of a file
+      <td>content-revision
       <td>user
       <td>content
+      <td>:x:
+      <td>object
+      <td>Content Managers
+      <td>:white_check_mark:
+    <tr>
+      <td>User restores revision of a content item
+      <td>content-restored revision
       <td>user
-      <td>actor+object, actor+target
-      <td>Target user
+      <td>content
+      <td>:x:
+      <td>object
+      <td>Content Managers
+      <td>:white_check_mark:
+    <tr>
+      <td>User comments on a content item
+      <td>content-comment
+      <td>user
+      <td>content-comment
+      <td>content
+      <td>target
+      <td>Content Managers, Recent Commenters
       <td>:white_check_mark:
     <tr>
       <td>User adds content to their library
@@ -329,14 +340,28 @@ Here is a glossary of known activities. This will probably become out-dated in n
       <td>:x:
       <td>:x:
     <tr>
-      <td>User comments on a content item
-      <td>content-comment
+      <td>User shares content item
+      <td>content-share
       <td>user
-      <td>content-comment
       <td>content
-      <td>target
-      <td>content managers, Recent commenters
+      <td>user
+      <td>actor+object, actor+target
+      <td>Target user
       <td>:white_check_mark:
+</table>
+
+<table>
+  <thead>
+    <tr>
+      <th>Action
+      <th>Activity Type
+      <th>Actor type
+      <th>Object type
+      <th>Target type
+      <th>Aggregate Groupings
+      <th>Notification?
+      <th>Email?
+  <tbody>
     <tr>
       <td>User creates a group
       <td>group-create
