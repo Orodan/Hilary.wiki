@@ -350,6 +350,95 @@ Here is a glossary of known activities. This will probably become out-dated in n
       <td>:white_check_mark:
 </table>
 
+### Discussions
+
+<table>
+  <thead>
+    <tr>
+      <th>Action
+      <th>Activity Type
+      <th>Actor type
+      <th>Object type
+      <th>Target type
+      <th>Aggregate Groupings
+      <th>Notification?
+      <th>Email?
+  <tbody>
+    <tr>
+      <td>User creates a content item
+      <td>content-create
+      <td>user
+      <td>content
+      <td>:x:
+      <td>actor
+      <td>Content Members
+      <td>:white_check_mark:
+    <tr>
+      <td>User updates content details
+      <td>content-update
+      <td>user
+      <td>content
+      <td>:x:
+      <td>object
+      <td>Content Managers
+      <td>:white_check_mark:
+    <tr>
+      <td>User updates the visibility of content
+      <td>content-update-visibility
+      <td>user
+      <td>content
+      <td>:x:
+      <td>:x:
+      <td>Content Managers
+      <td>:x:
+    <tr>
+      <td>User uploads a new version of a file
+      <td>content-revision
+      <td>user
+      <td>content
+      <td>:x:
+      <td>object
+      <td>Content Managers
+      <td>:white_check_mark:
+    <tr>
+      <td>User restores revision of a content item
+      <td>content-restored revision
+      <td>user
+      <td>content
+      <td>:x:
+      <td>object
+      <td>Content Managers
+      <td>:white_check_mark:
+    <tr>
+      <td>User comments on a content item
+      <td>content-comment
+      <td>user
+      <td>content-comment
+      <td>content
+      <td>target
+      <td>Content Managers, Recent Commenters
+      <td>:white_check_mark:
+    <tr>
+      <td>User adds content to their library
+      <td>content-add-to-library
+      <td>user
+      <td>content
+      <td>:x:
+      <td>actor
+      <td>:x:
+      <td>:x:
+    <tr>
+      <td>User shares content item
+      <td>content-share
+      <td>user
+      <td>content
+      <td>user
+      <td>actor+object, actor+target
+      <td>Target user
+      <td>:white_check_mark:
+</table>
+
+
 <table>
   <thead>
     <tr>
