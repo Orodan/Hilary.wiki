@@ -14,5 +14,6 @@
     * [Clustering](https://github.com/oaeproject/Hilary/wiki/Clustering) (draft)
     * [Embedding external services](https://github.com/oaeproject/Hilary/wiki/Embedding-External-Services)
     * [REST API Documentation](https://github.com/oaeproject/Hilary/wiki/REST-API-Documentation)
+    * [Supported etherpad plugins](https://github.com/oaeproject/Hilary/wiki/Etherpad-documentation)
 * Proposals
     * [Live Activity Streams](https://github.com/oaeproject/Hilary/wiki/Live-Activity-Streams) (Push Notifications)
