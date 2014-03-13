@@ -1,0 +1,82 @@
+# Upgrading from OAE 4.4 to OAE 5.0
+
+OAE 5.0 will introduce an upgrade from CQL2 to CQL3. You should first upgrade to OAE 4.4 before upgrading to OAE 5.0.
+
+The upgrade procedure for 5.0 is outlined below.
+
+## CQL3 Production Upgrade Procedure
+
+To upgrade to OAE 5.0 from 4.4, a set of scripts are provided in the directory:
+
+`etc/migration/cql2_to_cql3/1-upgrade-cql2-to-cql3`
+
+To upgrade the Cassandra schema to CQL3, perform the following steps:
+
+1. Use `cassandra-cli` to apply an update to the `Revision` table metadata:
+
+`cassandra-cli -k oae -f etc/migration/cql2_to_cql3/1-upgrade-cql2-to-cql3/1-cassandra-cli`
+
+2. Use CQLSH to perform CQL3 updates to prepare it for running CQL3 Hilary queries:
+
+`cqlsh -3 -k oae -f etc/migration/cql2_to_cql3/1-upgrade-cql2-to-cql3/2-cqlsh.cql3`
+
+Once the schema upgrade is complete, you can start up your OAE 5.0 Hilary nodes and you are finished.
+
+## Upgrade Testing Procedure
+
+To help test the upgrade in a **local development environment**, the following tools are provided:
+
+1. There is a CQL2 schema file `etc/migration/cql2_to_cql3/1-upgrade-cql2-to-cql3/create_cql2_prod_schema.cql2` available
+that represents a schema dump of our production CQL2 schema before migration. To be detailed, you can replace this schema file with the output of the command:
+
+```
+$ cqlsh -2
+Connected to test at localhost:9160.
+[cqlsh 3.1.7 | Cassandra 0.0.0 | CQL spec 2.0.0 | Thrift protocol 19.36.1]
+Use HELP for help.
+cqlsh> describe keyspace oae;
+
+CREATE KEYSPACE oae WITH strategy_class = 'SimpleStrategy'
+  AND strategy_options:replication_factor = '1';
+
+USE oae;
+
+CREATE TABLE Config (
+  tenantAlias text PRIMARY KEY
+) WITH
+  comment='' AND
+  comparator=text AND
+  read_repair_chance=0.100000 AND
+  gc_grace_seconds=864000 AND
+  default_validation=text AND
+  min_compaction_threshold=4 AND
+  max_compaction_threshold=32 AND
+  replicate_on_write='true' AND
+  compaction_strategy_class='SizeTieredCompactionStrategy' AND
+  populate_io_cache_on_flush='false' AND
+  compression_parameters:sstable_compression='SnappyCompressor';
+
+CREATE TABLE OAuthAccessToken (
+  token text PRIMARY KEY,
+  userId text,
+  clientId text
+) WITH
+  comment='' AND
+  comparator=text AND
+  read_repair_chance=0.100000 AND
+  gc_grace_seconds=864000 AND
+  default_validation=text AND
+  min_compaction_threshold=4 AND
+```
+
+Then replace **only the CREATE TABLE commands** of the `create_cql2_prod_schema.cql2` file with the ones from the command output.
+
+2. Once you have placed a copy of your production schema into the file, you can run the following command from your local Hilary directory: `etc/migration/cql2_to_cql3/unit_test_migration.sh etc/migration/cql2_to_cql3/create_cql2_prod_schema.cql2` to invoke the unit tests on an upgraded version of the CQL3 schema. Note that **unit tests should not be run on a production database. Only run it in a local development environment**. The script will first apply the CQL2 version of your schema, then perform the upgrade procedure on it, then start the Hilary server and run a full battery of tests to ensure that all application functionality is correct.
+
+3. **Test in a staging environment**. While the unit tests ensure that all application functionality still works on an upgraded copy of your schema, you should also restore a mirror of your application into a secure test environment and perform a smoke test on your content to ensure application data upgrades successfully.
+
+## Upgrading from OAE 4.3 to OAE 4.4
+
+OAE 4.4 introduces search indexing and preview processing enhancements that require immediate attention when upgrading. In short, you need to rebuild your search index and reprocess all Word Document / PDF Document content previews.
+
+
