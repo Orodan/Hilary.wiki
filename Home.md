@@ -2,6 +2,7 @@
 * Documentation
     * [Installation](https://github.com/oaeproject/Hilary/blob/master/README.md)
     * [Release and deploy](https://github.com/oaeproject/Hilary/wiki/Release-and-deploy-procedure) (draft)
+    * [Upgrade Guide](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide)
     * Administration
         * Tasks
             * [Rebuilding your search index](https://github.com/oaeproject/Hilary/wiki/Rebuilding-Your-Search-Index)
