@@ -82,6 +82,34 @@ Then replace **only the CREATE TABLE commands** of the `create_cql2_prod_schema.
 
 ## Upgrading from OAE 4.3 to OAE 4.4
 
-OAE 4.4 introduces search indexing and preview processing enhancements that require immediate attention when upgrading. In short, you need to rebuild your search index and reprocess all Word Document / PDF Document content previews.
+OAE 4.4 introduces search indexing and preview processing enhancements that require immediate attention when upgrading.
 
+1. You will need to [rebuild your search index](https://github.com/oaeproject/Hilary/wiki/Rebuilding-Your-Search-Index) as part of your upgrade to apply a new search schema
 
+2. You will need to [reprocess previews] of all revisions of Word Document / PDF Document content items using the following command in the Admin UI browser developer console:
+
+```javascript
+$.ajax({
+    'type': 'POST',
+    'url': '/api/content/reprocessPreviews',
+    'data': {
+        'revision_mime': [
+            'application/msword',
+            'application/rdf+xml',
+            'application/vnd.ms-excel',
+            'application/vnd.ms-powerpoint',
+            'application/vnd.oasis.opendocument.presentation',
+            'application/vnd.oasis.opendocument.spreadsheet',
+            'application/vnd.oasis.opendocument.text',
+            'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+            'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+            'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+            'application/x-mspowerpoint',
+            'application/x-pdf',
+            'application/x-powerpoint',
+            'text/plain',
+            'application/pdf'
+        ]
+    }
+});
+```
