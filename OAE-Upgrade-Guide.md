@@ -1,3 +1,8 @@
+# Table of Contents
+
+1. Upgrading from OAE 4.4 to OAE 5.0
+2. Upgrading from OAE 4.3 to OAE 4.4
+
 # Upgrading from OAE 4.4 to OAE 5.0
 
 OAE 5.0 will introduce an upgrade from CQL2 to CQL3. You should first upgrade to OAE 4.4 before upgrading to OAE 5.0.
