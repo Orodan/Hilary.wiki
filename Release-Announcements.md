@@ -14,7 +14,7 @@ Whilst this upgrade is not a user-facing improvement, it still warrants a new ma
 
 **Message searching**
 
-When searching for content items, the full text of all comments on those content items will now be included for searches. Similarly, the full text of all discussion posts will be considered when searching for discussion. This includes both global searches and searches within content and discussion libraries and should make it even more likely that relevant results will be returned.
+When searching for content items, the full text of all comments on those content items will now be included for searches. Similarly, the full text of all discussion posts will be considered when searching for discussions. This includes both global searches and searches within content and discussion libraries and should make it even more likely that relevant results will be returned.
 
 #### Try it out
 
