@@ -10,7 +10,7 @@ OAE Desert Sparrow is a mostly technical release, upgrading OAE from CQL2 to CQL
 
 Apereo OAE has been upgraded from CQL2 to CQL3. CQL2 has been deprecated in Cassandra 1.2 and will be removed in the next major Cassandra release. While CQL2 provides an SQL-like abstraction to Thrift in Cassandra, CQL3 goes a step further to provide a more natural row-column model. A detailed overview of the differences between CQL2 and CQL3 can be found on the [Datastax website](http://www.datastax.com/dev/blog/thrift-to-cql3).
 
-Whilst this upgrade is not a user-facing improvement, it still warrants a new major release because of the amount of underlying changes and the need to migrate any existing data. However, the [migration](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide) can happen without requiring any downtime. 
+Whilst this upgrade is not a user-facing improvement, it still warrants a new major release because of the amount of underlying changes involved and the need to migrate any existing data. However, the [migration](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide) can happen without requiring any downtime. 
 
 **Message searching**
 
