@@ -72,6 +72,8 @@ CREATE TABLE OAuthAccessToken (
   gc_grace_seconds=864000 AND
   default_validation=text AND
   min_compaction_threshold=4 AND
+
+...
 ```
 
 Then replace **only the CREATE TABLE commands** of the `create_cql2_prod_schema.cql2` file with the ones from the command output.
