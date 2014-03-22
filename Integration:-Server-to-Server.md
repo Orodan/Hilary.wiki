@@ -14,11 +14,12 @@ The goals of a server-to-server integration strategy are the following:
 S2S integration will be implemented using OAuth v2. 2LO is used to enable S2S integration with external services without requiring prior user consent, but rather can be given by the consent of an Administrator.
 
 1. Administrator creates an entity ("Application") with the administration panel with a secret key
-2. The Administrator selects the subset of actions it will allow the Application to perform. For example:
+2. The Administrator selects the default user on whose behalf to perform an action
+3. The Administrator selects the subset of actions it will allow the Application to perform. For example:
     a. "Post to users activity feeds"
     b. "Impersonate a User" (From here, possible granular user actions are delegated to the 3LO functionality as though the application was granted access by the user in a 3-Legged-OAuth workflow)
-3. The secret key is provided by the Administrator to the Application with which it can authenticate requests
-4. At any time, the Administrator can remove the Application / change the key to revoke access for that key
+4. The secret key is provided by the Administrator to the Application with which it can authenticate requests
+5. At any time, the Administrator can remove the Application / change the key to revoke access for that key
 
 In contrast, the more traditional OAuth workflow (3-Legged-OAuth / "3LO") implies performing actions on behalf of a user, and accessing data from the view-point of the user who provided consent. This workflow typically involves redirecting the user to the application, having them authenticate themself, and providing a list of actions to which the 3rd party service wishes to have access (e.g., "View your library", "Access to your user profile", "View the list of people you follow").
 
@@ -31,3 +32,13 @@ Providing the ability for service providers (Global Administrator) to define tru
 To create a Trusted Application, a Global Administrator will access the global administration panel, fill out a form that includes the application name. The Tenant Administrator will be able to "Generate" a trust key for the application, then provide that trust key to the 3rd party service to use for authentication. The Global Administrator will then be able to select the actions they wish for the Trusted Application to be able to perform.
 
 The Tenant Administrator will be able to see the name of the Trusted Application in their administration panel, and they will be able to see the actions that the Trusted Application have been granted. However, they will *not* see the trust key that was configured by the Global Administrator. The Tenant Administrator will be able to enable or disable the Trusted Application integration for their tenant.
+
+## Performing an Authenticated Request
+
+Once a 3rd party service receives a trusted key from an OAE Administrator, it may be used as the "Bearer Token" when authenticating a request to OAE as specified in the OAuth v2 specification. That is, when issuing a request as the Application to OAE, the following Authorization header should be provided:
+
+`Authorization: Bearer <base64_encoded_token>`
+
+By default, a request in OAE that has been authenticated to an application will be treated as `anonymous`, or the designated user that was specified -- this may be a Global Administrator, or a Tenant Administrator of a designated tenant, however their actions will still be scoped by that selected for the Application by the Administrator. If the impersonation option is enabled for the Trusted Application, it should be possible for the 3rd party Application to provide an additional header that identifies a user that they wish to impersonate:
+
+`X-OAE-Impersonate: <user_id>`
