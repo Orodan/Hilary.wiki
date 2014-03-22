@@ -7,8 +7,6 @@
         * Tasks
             * [Rebuilding your search index](https://github.com/oaeproject/Hilary/wiki/Rebuilding-Your-Search-Index)
             * [Reprocessing previews](https://github.com/oaeproject/Hilary/wiki/Reprocessing-Previews)
-    * Integration
-        * [Server to Server (S2S)](https://github.com/oaeproject/Hilary/wiki/Integration:-Server-to-Server)
     * Design
         * [Activity API](https://github.com/oaeproject/Hilary/wiki/Activity-API)
         * [Authentication](https://github.com/oaeproject/Hilary/wiki/Authentication)
@@ -24,3 +22,5 @@
     * [Supported etherpad plugins](https://github.com/oaeproject/Hilary/wiki/Etherpad-documentation)
 * Proposals
     * [Live Activity Streams](https://github.com/oaeproject/Hilary/wiki/Live-Activity-Streams) (Push Notifications)
+    * Integration
+        * [Server to Server (S2S)](https://github.com/oaeproject/Hilary/wiki/Integration:-Server-to-Server)
