@@ -4,23 +4,25 @@
 
 The goals of a server-to-server integration strategy are the following:
 
-1. Allow a global administrator the ability to provide a set of known and trusted applications for the system
-2. Allow a tenant administrator to enable access for "trusted applications" and also define their own ad-hoc applications to perform actions and access data from OAE
+1. Allow a Global Administrator the ability to provide a set of known Trusted Applications for the system
+2. Allow a Tenant Administrator to enable access for Trusted Applications and also define their own ad-hoc applications to perform actions and access data from OAE
 3. Provide the ability for 3rd party systems to securely authenticate themselves with OAE to perform those actions
 4. Provide a framework in which the actions and data 3rd party applications are able to gain access to are controllable by administrators
 
 ## 2-Legged OAuth (2LO)
 
-S2S integration will be implemented using OAuth v2. 2LO is used to enable S2S integration with trusted services without requiring prior user consent, but rather can be given by the consent of an administrator. The workflow for 2LO is basically:
+S2S integration will be implemented using OAuth v2. 2LO is used to enable S2S integration with external services without requiring prior user consent, but rather can be given by the consent of an Administrator.
 
 1. Administrator creates an entity ("Application") with the administration panel with a secret key
-2. The Administrator selects the subset of actions it will allow the Application to perform
+2. The Administrator selects the subset of actions it will allow the Application to perform. For example:
     a. "Post to users activity feeds"
-    b. "Impersonate a User" (From here, possible user actions are delegated to the 3LO functionality as though the application was granted access by the user in a 3LO workflow)
+    b. "Impersonate a User" (From here, possible granular user actions are delegated to the 3LO functionality as though the application was granted access by the user in a 3-Legged-OAuth workflow)
 3. The secret key is provided by the Administrator to the Application with which it can authenticate requests
 4. At any time, the Administrator can remove the Application / change the key to revoke access for that key
 
-The mechanics of implementing 2LO for OAE should keep into consideration parallel mechanics for 3-legged-oauth (3LO) in which a user explicitly grants permission for an external application to invoke actions on their behalf. 3LO is a desired workflow for other forms of integration. We can already see the parallel in functionality being introduced as we provide a 3rd party application access to "impersonate" a user VIA 2LO.
+In contrast, the more traditional OAuth workflow (3-Legged-OAuth / "3LO") implies performing actions on behalf of a user, and accessing data from the view-point of the user who provided consent. This workflow typically involves redirecting the user to the application, having them authenticate themself, and providing a list of actions to which the 3rd party service wishes to have access (e.g., "View your library", "Access to your user profile", "View the list of people you follow").
+
+The technical approach of implementing 2LO for OAE should keep into consideration the parallels for 3LO. That is to say that while the 3LO workflow may be out-scoped to another unit of work, the authentication and authorization of granular scoped permissions should be implemented in such a way that the 3LO workflow can be built on top of the authorization scoping of the 2LO work.
 
 ## Trusted Applications
 
