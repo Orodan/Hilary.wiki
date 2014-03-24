@@ -3,9 +3,11 @@ In general, the process is to:
 
 1. Shut down your rabbitmq, cassandra, elasticsearch, redis, hilary servers
 2. Clear out RabbitMQ to ensure you don't have tasks hanging around:
+    ```
     $ rabbitmqctl stop_app
     $ rabbitmqctl reset
     $ rabbitmqctl start_app
+    ```
 
 3. Delete any persistent Redis files (dump.rdb) and flush Redis using the redis-cli flushall command
 4. Delete the elasticsearch index on the file-system from the elasticsearch data directory
