@@ -14,7 +14,7 @@ Each activity type is able to declare how long the email aggregator should hold 
 
 The aggregation rules are as follows:
  * The first activity determines when the next e-mail will be sent out
- * All activities prior to that time should aggregate with it
+ * All activities between the first activity and the moment the mails gets sent, should aggregate
  * An e-mail can contain multiple activity types
 
 
