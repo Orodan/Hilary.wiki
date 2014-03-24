@@ -43,7 +43,7 @@ By default, a request in OAE that has been authenticated to an application will 
 
 `X-OAE-Impersonate: <user identifier>`
 
-When implementing 2LO, user mapping becomes an issue. How can an external system identify the user? When implementing in OAE, some flexibility can be achieved by allowing identification by the user's internal id, or perhaps an identifier based on an identity provider and external id. For example:
+When implementing 2LO impersonation, user mapping becomes an issue as the authentication token does not map directly to the impersonated user. How can an external system identify the user? When implementing in OAE, some flexibility can be achieved by allowing identification by the user's internal id, or perhaps an identifier based on an identity provider and external id. For example:
 
 By internal ID on the "cam" tenant:
 
