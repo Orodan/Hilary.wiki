@@ -1,4 +1,4 @@
-If you've been developing for a while, it's possible you might wish to start fresh.
+If you've been working on something for a while, it's possible you might want to start fresh.
 In general, the process is to:
 
 1. Shut down your rabbitmq, cassandra, elasticsearch, redis, hilary servers
