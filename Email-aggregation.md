@@ -91,7 +91,7 @@ queueMailActivity = function(userId, activity):
     var nextScheduledDelivery = Redis.get(oae-activity:mail:#bucket:next[#userId])
     
     // If the user already had an activity scheduled, we can add this one in the set
-    if nextScheduledDelivery is not undefined:
+    if nextScheduledDelivery is defined:
         Redis.insertInSet(oae-activity:mail:#bucket:#nextScheduledDelivery:#userId, activity.id)
 
     // If the user had no mail scheduled yet, we simply get the aggregation timeout from the activity type registry
