@@ -84,6 +84,12 @@ If we consider loosing e-mails when a machine drops out acceptable, we can proba
 When an activity gets delivered to an activity stream that requires an e-mail we need to do the following (in pseudocode)
 ```pseudocode
 queueMailActivity = function(userId, activity):
+    // Get the mail preferences for this user as it might not be necessary to queue anything
+    mailPreferences = MailPreferencesDAO.getPreferences(userId);
+    if mailPreferences.never:
+         // We're done here
+         return
+
     // A user always goes in the same bucket
     bucket = _getBucket(userId);
 
@@ -94,11 +100,18 @@ queueMailActivity = function(userId, activity):
     if nextScheduledDelivery is defined:
         Redis.insertInSet(oae-activity:mail:#bucket:#nextScheduledDelivery:#userId, activity.id)
 
-    // If the user had no mail scheduled yet, we simply get the aggregation timeout from the activity type registry
-    // and schedule delivery for now plus that timeout
+    // If the user had no mail scheduled yet, we need to figure out for when we should schedule it.
+    // This depends a bit on the mail preferences
     else:
-        mailTimeout = ActivityRegistery.getActivtyType(activity.type).mailTimeout
-        nextScheduledDelivery = now + mailTimeout
+        // If the user wants his mail "immediately" and this is the first activity that triggers an e-mail
+        // we need to get the timeout from the registered activity type and schedule delivery in that timeout
+        if mailPreference.immediate:
+            mailTimeout = ActivityRegistery.getActivtyType(activity.type).mailTimeout
+            nextScheduledDelivery = now + mailTimeout
+
+        // If the user prefers daily aggregates, we schedule mail delivery for a fixed point during the day
+        elif mailPreference.daily:
+            nextScheduledDelivery = 0
 
         // Schedule the user for mail delivery at that point in time
         Redis.insertInSet(oae-activity:mail:#bucket:#nextScheduledDelivery, userId)
@@ -115,4 +128,7 @@ The email aggregator should:
 2. get the set of users that need e-mails at that point in time
 3. Grab all the activity IDs for those users that need e-mail at that point in time
 4. Grab all the activities from the users their activity streams in Cassandra (this could be skipped if we decided to store the full activity in Redis in stead)
-5. Clear all the values from Redis which are no longer relevant, maybe we could use a Redis TTL (where appropriate) to avoid this?
+5. Perform aggregation on the collected activities (as per existing rules)
+6. Format the e-mail
+7. Possibly embed any preview images (maybe out-of-scope here)
+8. Clear all the values from Redis which are no longer relevant, maybe we could use a Redis TTL (where appropriate) to avoid this?
