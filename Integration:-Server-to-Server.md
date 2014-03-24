@@ -41,4 +41,20 @@ Once a 3rd party service receives a trusted key from an OAE Administrator, it ma
 
 By default, a request in OAE that has been authenticated to an application will be treated as `anonymous`, or the designated user that was specified -- this may be a Global Administrator, or a Tenant Administrator of a designated tenant, however their actions will still be scoped by that selected for the Application by the Administrator. If the impersonation option is enabled for the Trusted Application, it should be possible for the 3rd party Application to provide an additional header that identifies a user that they wish to impersonate:
 
-`X-OAE-Impersonate: <user_id>`
+`X-OAE-Impersonate: <user identifier>`
+
+When implementing 2LO, user mapping becomes an issue. How can an external system identify the user? When implementing in OAE, some flexibility can be achieved by allowing identification by the user's internal id, or perhaps an identifier based on an identity provider and external id. For example:
+
+By internal ID on the "cam" tenant:
+
+`X-OAE-Impersonate: id:u:cam:dfkJFJ89`
+
+By local username on the "oae" tenant:
+
+`X-OAE-Impersonate: local:oae:mrvisser`
+
+By shibboleth external ID on the "cam" tenant:
+
+`X-OAE-Impersonate: shibboleth:cam:nicolaas@cam.ac.uk`
+
+Something like Base64 encoding will likely be necessary for the impersonation header value similar to the bearer token value.
