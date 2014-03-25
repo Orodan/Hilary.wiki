@@ -41,20 +41,13 @@ Once a 3rd party service receives a trusted key from an OAE Administrator, it ma
 
 By default, a request in OAE that has been authenticated to an application will be treated as `anonymous`, or the designated user that was specified -- this may be a Global Administrator, or a Tenant Administrator of a designated tenant, however their actions will still be scoped by that selected for the Application by the Administrator. If the impersonation option is enabled for the Trusted Application, it should be possible for the 3rd party Application to provide an additional header that identifies a user that they wish to impersonate:
 
-`X-OAE-Impersonate: <user identifier>`
+`X-OAE-Impersonate: <base64_encoded_internal_userid>`
 
-When implementing 2LO impersonation, user mapping becomes an issue as the authentication token does not map directly to the impersonated user. How can an external system identify the user? When implementing in OAE, some flexibility can be achieved by allowing identification by the user's internal id, or perhaps an identifier based on an identity provider and external id. For example:
+## User Mapping
 
-By internal ID on the "cam" tenant:
+When using server-to-server integration, it becomes an issue for an external application to be able to know a user's OAE internal ID. In 3LO this is not an issue as the authentication workflow produces a unique bearer token that is mapped directly to the integrating user.
 
-`X-OAE-Impersonate: id:u:cam:dfkJFJ89`
+There will need to be a separate OAuth-enabled application endpoint that allows user ID lookup based on certain known attributes of a user. Depending on the sensitivity of information that can be exposed VIA reverse lookup using such an endpoint in combination with impersonation, it is important to explore the implications of user data that can potentially be exposed to 3rd party systems. These implications should be explored in context of privacy policies that are outlined in identity providers that may be used to achieve reliable user mappings.
 
-By local username on the "oae" tenant:
-
-`X-OAE-Impersonate: local:oae:mrvisser`
-
-By shibboleth external ID on the "cam" tenant:
-
-`X-OAE-Impersonate: shibboleth:cam:nicolaas@cam.ac.uk`
-
-Something like Base64 encoding will likely be necessary for the impersonation header value similar to the bearer token value.
+* Is it considered fair use that, if an external "Trusted Application" knows some shibboleth metadata attribute of a user, they should be able to look up the internal identifier in OAE? What about ad-hoc "Application"s defined by Tenant Administrators?
+    * What about other user information such as email address, some external synchronized profile information, etc...
