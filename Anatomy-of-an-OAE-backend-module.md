@@ -10,6 +10,7 @@ oae-mymodule
  ├── lib
  │   ├── init.js
  │   ├── api.js
+ │   ├── model.js
  │   ├── rest.js
  │   └── internal
  │       └── dao.js
@@ -42,6 +43,20 @@ module.exports = function(config, callback) {
     // Cache Stuff
     MyAPI.init(config, callback);
 };
+
+### lib/model.js
+
+Contains the models that your module might expose.
+These models are used when retrieving data from cassandra and passing them around between node.js modules and/or too the REST apis.
+e.g.:
+```javascript
+var User = function(id, displayName) {
+    var that = {};
+    that.id = id;
+    that.displayName = displayName;
+    return that;
+};
+```
 
 ### lib/api.js
 
