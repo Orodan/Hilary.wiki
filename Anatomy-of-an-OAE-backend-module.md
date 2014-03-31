@@ -113,3 +113,4 @@ Contains the code that no other module should call (unless they really know what
 ### lib/internal/dao.js
 
 Contains the code that takes care of persisting to and/or retrieving data from Cassandra/Redis.
+There is a utility available at `oae-util/lib/cassandra` which allows you to execute a query, run multiple batch queries, generate upsert queries, etc..
