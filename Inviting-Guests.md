@@ -67,7 +67,7 @@
     * External IDs are still scoped to tenant
     * Emails are still non-unique
 
-2. Affiliations: User can add affiliations to their profile
+2. **Affiliations: User can add affiliations to their profile**
   * User can add additional affiliations. Adding an affiliation involves specifying the tenant and authenticating with one of the tenant's authentication providers
       * "Primary" affiliation is always that of the tenant to which the user "belongs"
       * In the future the user can change the primary affiliation, but I think this requirement is necessary until a user can log in to any tenant without risk of having duplicate accounts created
@@ -87,7 +87,7 @@
   * At this point, we have covered The Fold's use case. Although user's who have been provided access should not log in to the tenant, they have full capability to interact within that tenant.
     * The Fold adds John Norman from the "Raven" auth provider to have access to the tenant. John then adds "The Fold" tenant as an affiliation. Now, he can now search and interact with all of The Fold's public/loggedin content while authenticated to the Cambridge tenant.
 
-3. Make emails globally unique
+3. **Make emails globally unique**
   * Since a user can fully collaborate in any tenant using affiliations, there is no reason
     for them to have an account in different contexts. Therefore we can make email globally
     unique and throw an error when a user tries to create an account in a different tenant
