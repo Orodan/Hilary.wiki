@@ -37,7 +37,7 @@
 
 #### Implementation steps
 
-1. Authentication Providers become entities rather than a configuration property
+1. **Authentication Providers become entities rather than a configuration property**
   * In admin UI, global administrator can create preconfigure authentication providers based
     on strategies that are registered in the code
     * Creates an instance of a configured provider in the database
@@ -84,7 +84,7 @@
     * External IDs are still scoped to a tenant
     * Emails are still non-unique
 
- * At this point, we have covered The Fold's use case. Although user's who have been provided access should not log in to the tenant, they have full capability to interact within that tenant.
+  * At this point, we have covered The Fold's use case. Although user's who have been provided access should not log in to the tenant, they have full capability to interact within that tenant.
     * The Fold adds John Norman from the "Raven" auth provider to have access to the tenant. John then adds "The Fold" tenant as an affiliation. Now, he can now search and interact with all of The Fold's public/loggedin content while authenticated to the Cambridge tenant.
 
 3. Make emails globally unique
