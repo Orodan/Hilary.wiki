@@ -43,13 +43,13 @@
     * Creates an instance of a configured provider in the database
   * Tenant admin has a section in which they can configure access to their tenant
     * They can enable access for all or select users of a preconfigured auth provider  
-  * Backward compatability considerations:
+  * Backward compatibility considerations:
     * If we don't care about backward compatibility, we can immediately remove configured
       authentication providers from the system. However this means there is a period of
       not having authentication until all auth providers can be pre-configured
     * The current "legacy" configured authentication providers are synonymous to having a
       preconfigured authentication provider with "all" users allowed
-    * When determining the auth providers available, there will be a new endpoing that
+    * When determining the auth providers available, there will be a new endpoint that
       consults both the config and the selected preconfigured authentication providers
         * The endpoint will have to provide the UI with enough information to determine which
           authentication provider allows "all" and which ones allow select users. This is so
