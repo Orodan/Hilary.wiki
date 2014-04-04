@@ -10,6 +10,8 @@
 
 ### Strategy 1: Leverage existing Tenant->User model of tenant owning a user
 
+* The main issue of leveraging the existing model when considering the requirements is the fact that email addresses in the system are not globally unique. If you make them globally unique, then users cannot create accounts to collaborate in multiple tenants and use their email address because only one account in the system can have it
+
 * Establishing the User
     * If the user exists with that email address, simply add them to the group
         * A fundamental challenge with the current model is that email addresses are not unique and the user management model can force users to have multiple accounts in the system
@@ -33,26 +35,71 @@
 
 ### Strategy 2: Separating users from tenants, establishing global user accounts with unique email
 
-#### Implementation Steps
+#### Implementation steps
 
-1. Rather than configure an auth provider from a strategy in config admin, administrators can create "Configured Authentication Providers" from the strategies available, which can become "accessible" for all tenant administrators
-    * E.g., One globally configured "Raven" provider, "Georgia Tech" provider, "Google" provider, "Twitter" provider that all tenants can use to grant access to users to their tenant
-    * Tenant Administrators can then specify "All users who can authenticate with <My Configured Auth Provider> can log in to my tenant"
-        * Optionally, a tenant administrator from The Fold could specify "Only these selected IDs from the Raven authentication provider can log in to my tenant"
-        * "All users from the 'Marist CAS' provider can access The Fold, as well as these select accounts from 'Cambridge Raven'"
+1. Authentication Providers become entities rather than a configuration property
+  * In admin UI, global administrator can create preconfigure authentication providers based
+    on strategies that are registered in the code
+    * Creates an instance of a configured provider in the database
+  * Tenant admin has a section in which they can configure access to their tenant
+    * They can enable access for all or select users of a preconfigured auth provider  
+  * Backward compatability considerations:
+    * If we don't care about backward compatibility, we can immediately remove configured
+      authentication providers from the system. However this means there is a period of
+      not having authentication until all auth providers can be pre-configured
+    * The current "legacy" configured authentication providers are synonymous to having a
+      preconfigured authentication provider with "all" users allowed
+    * When determining the auth providers available, there will be a new endpoing that
+      consults both the config and the selected preconfigured authentication providers
+        * The endpoint will have to provide the UI with enough information to determine which
+          authentication provider allows "all" and which ones allow select users. This is so
+          that the UI can "stash away" excessive numbers of auxiliary authentication providers
+          are displayed for login. The "main" case will likely be the "all users" providers
+  * User-facing improvement:
+    * More granular control of who has access to your tenant
+    * Gets closer to The Fold use case, where they can provide access to individual or full
+      institutions (however, users who log in to The Fold tenant will be given duplicate
+      accounts)
+  * What issues remain:
+    * A user still must create an account in another tenant to be a "member" of it
+    * When user authenticates to a tenant using a preconfigured provider, they still get
+      a new account scoped to that tenant
+    * External IDs are still scoped to tenant
+    * Emails are still non-unique
 
-2. Rather than a user account and their email being scoped to a single tenant, a user profile is globally unique and has an "Affiliation" to a tenant, and an email address cannot be re-used
-    * The user may specify many tenant affiliations provided they can authenticate with one of the tenant's configured authentication providers
-    * When a user adds a tenant as an affiliation, they then gain access to "Logged In" resources of that tenant
-        * To add a tenant as an affiliation, the user must map an external id to their account that has access to the target tenant (if they've already mapped an ID that has access, no authentication workflow is necessary)
-        * If the user's profile is "Logged In", adding an affiliation to a tenant grants users of that tenant access to view their profile / follow them, etc... Therefore, adding an affiliation should probably be a conscious act of the user and not something done without the user's consent
-    * The user may select a single "Primary Affiliation", which only drives the tenant name that shows up under search
+2. Affiliations: User can add affiliations to their profile
+  * User can add additional affiliations. Adding an affiliation involves specifying the tenant and authenticating with one of the tenant's authentication providers
+      * "Primary" affiliation is always that of the tenant to which the user "belongs"
+      * In the future the user can change the primary affiliation, but I think this requirement is necessary until a user can log in to any tenant without risk of having duplicate accounts created
+  * When an affiliation is added, not only does the user gain "loggedin" access to all resources inside that tenant (when authenticated to their "Primary" tenant), users affiliated with that tenant gain access to view their profile if the user is "loggedin"
+      * How does this impact libraries? Maybe when a user views another user's library, we use the search feed -- this is probably ok. Maybe "synchronous" library feed is actually only private (for when a user adds something to their library), and for other views (loggedin and public) it is fueled by search
+      * For search, I think we can pass affiliated tenants as part of the query similar to passing group membership for private content items
+      * For canInteract, it takes into consideration all affiliations
+  * The reason this is proposed to happen before making emails globally unique is because once we make emails globally unique, it degrades the potential of having accounts in multiple tenants which is still a valid use-case to have users participate as "loggedin" users in multiple contexts. Once affiliations have been implemented, it allows this functionality to be covered without requiring the user to have accounts in the respective tenants
+  * User-facing improvements:
+    * User does not need to create another account in a different tenant to get the benefits of being treated like a member of that tenant. But if they *do* log in to that tenant they still get a duplicate account
+    * It is no longer necessary for a user to create multiple accounts in the system
+  * What issues remain:
+    * A user will still always get a new account when they successfully authenticate to a tenant they haven't before
+    * External IDs are still scoped to a tenant
+    * Emails are still non-unique
 
-3. The user can map additional external accounts to their OAE account in their user account management
-    * The user can access their account management through any tenant UI that they have access to log in to
-    * The user specifies to associate a new ID to their account, and then proceeds through that provider's authentication workflow which will result in a callback to OAE. Upon successful authentication, the external ID is mapped to their account and that ID will no longer be able to be mapped to another account
+ * At this point, we have covered The Fold's use case. Although user's who have been provided access should not log in to the tenant, they have full capability to interact within that tenant.
+    * The Fold adds John Norman from the "Raven" auth provider to have access to the tenant. John then adds "The Fold" tenant as an affiliation. Now, he can now search and interact with all of The Fold's public/loggedin content while authenticated to the Cambridge tenant.
 
-4. There could exist an "Everyone in the World" tenant that allows access to all providers. Therefore if a user maps a GMail ID to their account, they can always log into the "Rest of the World" tenant with GMail and update their account information
+3. Make emails globally unique
+  * Since a user can fully collaborate in any tenant using affiliations, there is no reason
+    for them to have an account in different contexts. Therefore we can make email globally
+    unique and throw an error when a user tries to create an account in a different tenant
+    with duplicate email (e.g., from their external provider)
+  * Implement email verification
+  * Migrations are performed:
+    * Index all existing email addresses
+      * Duplicate email addresses need to be reconciled or just "blanked" in all but one
+        account
+    * Do we simply "trust" all existing emails that have been provided but have not been
+      verified?
+ * At this point, we have the pre-requisites to implement inviting guests
 
 #### Applying to "Inviting Guests"
 
