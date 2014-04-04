@@ -10,7 +10,7 @@
 
 ### Strategy 1: Leverage existing Tenant->User model of tenant owning a user
 
-* The main issue of leveraging the existing model when considering the requirements is the fact that email addresses in the system are not globally unique. If you make them globally unique, then users cannot create accounts to collaborate in multiple tenants and use their email address because only one account in the system can have it
+* The main issue of leveraging the existing model when considering the requirements is the fact that email addresses and user accounts in the system are not globally unique. However, if you simply make them globally unique then users cannot create accounts to collaborate in multiple tenants and use their email address because only one account in the system can have it
 
 * Establishing the User
     * If the user exists with that email address, simply add them to the group
