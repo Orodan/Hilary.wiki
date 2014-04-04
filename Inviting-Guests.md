@@ -13,8 +13,7 @@
 * The main issue of leveraging the existing model when considering the requirements is the fact that email addresses and user accounts in the system are not globally unique. However, if you simply make them globally unique then users cannot create accounts to collaborate in multiple tenants and use their email address because only one account in the system can have it
 
 * Establishing the User
-    * If the user exists with that email address, simply add them to the group
-        * A fundamental challenge with the current model is that email addresses are not unique and the user management model can force users to have multiple accounts in the system
+    * If the user exists with that email address, simply add them to the group (Keeping in mind the current issue with there potentially being several accounts with the same email)
     * If the user does not exist with that email address, create a user account in the tenant that is specified to "own" that email domain
     * If the user does not exist and no tenant "owns" the email domain, create a user in a designated "Guest" or "Rest of the World" tenant
 
