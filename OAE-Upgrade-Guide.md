@@ -11,7 +11,7 @@
 OAE 6.0 brings a new responsive UI that introduces new skinning values. We recommend that these are configured for each tenant in the Skinning section of the Admin UI:
 
 * `Small institutional logo`: The institution logo to be used on mobile devices
-* `Authentication buttons`: The skinnable values for the Shibboleth and CAS authentication buttons
+* `Authentication buttons`: Alter the appearance of the Shibboleth and CAS authentication buttons
 
 ## Config.js
 
