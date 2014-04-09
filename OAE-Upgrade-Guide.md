@@ -14,6 +14,10 @@ The responsive UI has a skinning/branding value that points to the logo that sho
 
 The responsive UI also makes it possible to skin/brand the CAS and Shibboleth authentication buttons. The appearance of these buttons can be configured in the `Authentication buttons` skinning section.
 
+## Config.js
+
+The name of the `config.previews.dir` property in Hilary's `config.js` file has been changed to `config.previews.tmpDir`. When working from a custom version of the `config.js` file, this should be updated.
+
 ## Activity streams
 
 OAE 4 introduced Push Notifications which changed the way activity streams were stored in Cassandra. Some migration code was included that ensured that older activity streams could still be read. This code has been removed in OAE 6.0. As the `config.activity.activityTtl` property in Hilary's `config.js` file determines the amount of time activities are persisted in Cassandra, you will have to run 4.x or 5.0 for at least this amount of time in production. After that amount of time it is safe to deploy 6.0. If you upgrade directly from 3.X to a version after 5.0, your activity streams will become empty in the user interface.
