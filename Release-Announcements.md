@@ -1,3 +1,44 @@
+### OAE Emperor Penguin (Version 6 - 9 April 2014)
+
+The Apereo Open Academic Environment (OAE) project team is extremely proud to announce the next major release of the Apereo Open Academic Environment; OAE Emperor Penguin or OAE 6.
+
+OAE Emperor Penguin brings a fully responsive UI, ensuring that OAE works seamlessly on mobile and tablet devices. Next to that, OAE Desert Sparrow also adds a range of usability improvements and a full Brazilian Portuguese translation.
+
+#### Changelog
+
+**Responsive UI**
+
+An increasing number of people expects to be able to use applications on mobile and tablet devices and Apereo OAE is not an exception to this. Usage statistics are already showing that many of our users are accessing OAE through these devices.
+
+Apereo OAE uses [Twitter Bootstrap](http://getbootstrap.com) as its CSS framework. When they released their latest version, introducing support for responsive application, it seemed like an appropriate time to make the OAE UI fully responsive. Despite using this responsive CSS framework and the fact that OAE has been designed tablet first, making the UI fully responsive has been a massive undertaking that has ended up touching most of the application.
+
+However, we are extremely pleased with the end result and OAE now works really well on a wide range of mobile and tablet devices. Whilst all OAE functionality works seamlessly on these advices, it is especially pleasant to keep track of your activity feed (or group activity feeds).
+
+**Brazilian Portuguese translation**
+
+A complete Brazilian Portuguese translation is now available for the OAE UI. Many thanks to César Goudouris for providing this translation.
+
+#### Try it out
+
+OAE Emperor Penguin can be experienced on the project's QA server at http://oae.oae-qa0.oaeproject.org. It is worth noting that this server is actively used for testing and will be wiped and redeployed every night.
+
+The source code has been tagged with version numbers 6.0.0 and can be downloaded from the following repositories:
+
+Back-end: https://github.com/oaeproject/Hilary/tree/6.0.0
+Front-end: https://github.com/oaeproject/3akai-ux/tree/6.0.0
+
+Documentation on how to install the system can be found at https://github.com/oaeproject/Hilary/blob/6.0.0/README.md.
+
+Instruction on how to upgrade an OAE installation from version 5.0 to version 6.0 can be found at https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide.
+
+The repository containing all deployment scripts can be found at https://github.com/oaeproject/puppet-hilary.
+
+
+
+***
+
+
+
 ### OAE Desert Sparrow (Version 5 - 17 March 2014)
 
 The Apereo Open Academic Environment (OAE) project team is pleased to announce the fifth major release of the Apereo Open Academic Environment; OAE Desert Sparrow or OAE 5.
