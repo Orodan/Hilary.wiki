@@ -1,8 +1,20 @@
 # Table of Contents
 
-1. [Upgrading from OAE 4.4 to OAE 5.0](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-44-to-oae-50)
-2. [Upgrading from OAE 4.3 to OAE 4.4](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-43-to-oae-44)
-3. [Upgrading from OAE 5.0 to OAE 5.0-working changes](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-50-to-oae-51-working-changes)
+1. [Upgrading from OAE 5.0 to OAE 6.0](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-50-to-oae-60)
+2. [Upgrading from OAE 4.4 to OAE 5.0](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-44-to-oae-50)
+3. [Upgrading from OAE 4.3 to OAE 4.4](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-43-to-oae-44)
+
+# Upgrading from OAE 5.0 to OAE 6.0
+
+## Responsive UI
+
+OAE 6.0 brings a fully responsive UI, ensuring that the OAE UI works well on mobile and tablet advices. Upgrading to this version doesn't require any special steps. However, OAE 6.0 does introduce a new skinning/branding value that will be used as the institutional logo on mobile devices.
+
+As soon as the upgrade has been completed, the `Small institutional logo` skinning value should be reconfigured for all tenants on the upgraded system to point to a small logo for that tenant.
+
+## Activity streams
+
+OAE 4 introduced Push Notifications which changed the way activity streams were stored in Cassandra. Some migration code was included that ensured that older activity streams could still be read. This code has been removed in OAE 6.0. As the `config.activity.activityTtl` property in Hilary's `config.js` file determines the amount of time activities are persisted in Cassandra, you will have to run 4.x or 5.0 for at least this amount of time in production. After that amount of time it is safe to deploy 6.0. If you upgrade directly from 3.X to a version after 5.0, your activity streams will become empty in the user interface.
 
 # Upgrading from OAE 4.4 to OAE 5.0
 
@@ -116,9 +128,3 @@ OAE 4.4 introduces search indexing and preview processing enhancements that requ
         }
     });
     ```
-
-# Upgrading from OAE 5.0 to OAE 5.1-working changes
-
-## Activity streams
-
-OAE 4 introduced Push Notifications which changed the way activity streams were stored in Cassandra. Some migration code was included that ensured that older activity streams could still be read. This code has been removed in OAE 5.1. As the `config.activity.activityTtl` property in Hilary's `config.js` file determines the amount of time activities are persisted in Cassandra, you will have to run 4.x or 5.0 for at least this amount of time in production. After that amount of time it is safe to deploy 5.1. If you upgrade directly from 3.X to a version after 5.0, your activity streams will become empty in the user interface.
