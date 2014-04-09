@@ -8,11 +8,11 @@ OAE Emperor Penguin brings a fully responsive UI, ensuring that OAE works seamle
 
 **Responsive UI**
 
-An increasing number of people expects to be able to use applications on mobile and tablet devices and Apereo OAE is not an exception to this. Usage statistics are already showing that many of our users are accessing OAE through these devices.
+An increasing number of people expect to be able to use applications on mobile and tablet devices and Apereo OAE is not an exception to this. Usage statistics are already showing that many of our users are accessing OAE through these devices.
 
 Apereo OAE uses [Twitter Bootstrap](http://getbootstrap.com) as its CSS framework. When they released their latest version, introducing support for responsive applications, it seemed like an appropriate time to make the OAE UI fully responsive. Despite using this responsive CSS framework and the fact that OAE has been designed tablet first, making the UI fully responsive has been a massive undertaking that has ended up touching most of the application.
 
-However, we are extremely pleased with the end result and OAE now works really well on a wide range of mobile and tablet devices. Whilst all OAE functionality works seamlessly on these advices, it is especially pleasant to keep track of your activity feed (or group activity feeds).
+However, we are extremely pleased with the end result and OAE now works really well on a wide range of mobile and tablet devices. Whilst all OAE functionality works seamlessly on these devices, it is especially pleasant to keep track of your user and group activity feeds.
 
 **Brazilian Portuguese translation**
 
