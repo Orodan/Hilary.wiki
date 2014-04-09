@@ -2,7 +2,7 @@
 
 The Apereo Open Academic Environment (OAE) project team is extremely proud to announce the next major release of the Apereo Open Academic Environment; OAE Emperor Penguin or OAE 6.
 
-OAE Emperor Penguin brings a fully responsive UI, ensuring that OAE works seamlessly on mobile and tablet devices. OAE Desert Sparrow also adds a range of usability improvements and a full Brazilian Portuguese translation.
+OAE Emperor Penguin brings a fully responsive UI, ensuring that OAE works seamlessly on mobile and tablet devices. OAE Emperor Penguin also adds a range of usability improvements and a full Brazilian Portuguese translation.
 
 #### Changelog
 
@@ -16,7 +16,7 @@ However, we are extremely pleased with the end result and OAE now works well on 
 
 **Brazilian Portuguese translation**
 
-A complete Brazilian Portuguese translation is now available for the OAE UI. Many thanks to César Goudouris for providing this translation.
+A complete Brazilian Portuguese translation is now available for the OAE UI. Many thanks to César Goudouris for providing this translation!
 
 #### Try it out
 
