@@ -8,11 +8,10 @@
 
 ## Responsive UI
 
-OAE 6.0 brings a fully responsive UI, ensuring that the OAE UI works well on mobile and tablet advices. Upgrading to this version doesn't require any special steps. However, OAE 6.0 does introduce a number of new skinning/branding values that will need to configured for all tenants on the upgraded system as soon as the upgrade has been completed.
+OAE 6.0 brings a new responsive UI that introduces new skinning values. We recommend that these are configured for each tenant in the Skinning section of the Admin UI:
 
-The responsive UI has a skinning/branding value that points to the logo that should be used as the institutional logo on mobile devices. In order to change the default, the value of the `Small institutional logo` skinning value should be configured.
-
-The responsive UI also makes it possible to skin/brand the CAS and Shibboleth authentication buttons. The appearance of these buttons can be configured in the `Authentication buttons` skinning section.
+* `Small institutional logo`: The institution logo to be used on mobile devices
+* `Authentication buttons`: The skinnable values for the Shibboleth and CAS authentication buttons
 
 ## Config.js
 
