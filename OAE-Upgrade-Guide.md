@@ -1,8 +1,21 @@
 # Table of Contents
 
-1. [Upgrading from OAE 5.0 to OAE 6.0](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-50-to-oae-60)
-2. [Upgrading from OAE 4.4 to OAE 5.0](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-44-to-oae-50)
-3. [Upgrading from OAE 4.3 to OAE 4.4](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-43-to-oae-44)
+1. (Not released yet) [Upgrading from OAE 6.0 to OAE 7.0](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-60-to-oae-70)
+2. [Upgrading from OAE 5.0 to OAE 6.0](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-50-to-oae-60)
+3. [Upgrading from OAE 4.4 to OAE 5.0](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-44-to-oae-50)
+4. [Upgrading from OAE 4.3 to OAE 4.4](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-43-to-oae-44)
+
+# (Not released yet) Upgrading from OAE 6.0 to OAE 7.0
+
+## Shibboleth
+
+* OAE now requires you to run the [Shibboleth SP](https://wiki.shibboleth.net/confluence/display/SHIB2/NativeSPConfiguration) software in combination with [Apache httpd](http://httpd.apache.org/).
+* See wiki doc (TODO)
+
+## CAS Attribute mapping
+
+* The templating engine has changed. Change `<%= displayName %>` to `{displayName}`
+
 
 # Upgrading from OAE 5.0 to OAE 6.0
 
