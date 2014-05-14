@@ -26,3 +26,4 @@
     * [Live Activity Streams](https://github.com/oaeproject/Hilary/wiki/Live-Activity-Streams) (Push Notifications)
     * Integration
         * [Server to Server (S2S)](https://github.com/oaeproject/Hilary/wiki/Integration:-Server-to-Server)
+        * [SSO Redirect](https://github.com/oaeproject/Hilary/wiki/Integration:-SSO-Redirect)
