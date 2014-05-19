@@ -1,11 +1,12 @@
 # Table of Contents
 
-1. (Not released yet) [Upgrading from OAE 6.0 to OAE 7.0](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-60-to-oae-70)
-2. [Upgrading from OAE 5.0 to OAE 6.0](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-50-to-oae-60)
-3. [Upgrading from OAE 4.4 to OAE 5.0](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-44-to-oae-50)
-4. [Upgrading from OAE 4.3 to OAE 4.4](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-43-to-oae-44)
+1. (Not released yet) [Upgrading from OAE 6.5 to OAE 7.0](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-65-to-oae-70)
+2. [Upgrading from OAE 6.4 to OAE 6.5](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-64-to-oae-65)
+3. [Upgrading from OAE 5.0 to OAE 6.0](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-50-to-oae-60)
+4. [Upgrading from OAE 4.4 to OAE 5.0](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-44-to-oae-50)
+5. [Upgrading from OAE 4.3 to OAE 4.4](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-43-to-oae-44)
 
-# (Not released yet) Upgrading from OAE 6.0 to OAE 7.0
+# (Not released yet) Upgrading from OAE 6.5 to OAE 7.0
 
 ## Shibboleth
 
@@ -15,6 +16,26 @@
 ## CAS Attribute mapping
 
 * The templating engine has changed. Change `<%= displayName %>` to `{displayName}`
+
+# Upgrading from OAE 6.4 to OAE 6.5
+
+OAE 6.5 brings compatibility with ElasticSearch 1.1 which is non-backwards compatible with ElasticSearch 0.20.7.
+Upgrading can be done by performing these steps:
+
+1. Delete the search index on all search nodes by removing it on disk (`rm -rf /data/elasticsearch`)
+2. Uninstall elasticsearch 0.20.7 on all nodes (`dpkg -r elasticsearch`)
+3. Bring down the entire search cluster (`service elasticsearch stop`)
+4. Install elasticsearch 1.1 on all nodes through the [new apt repository](http://www.elasticsearch.org/guide/en/elasticsearch/reference/current/setup-repositories.html)
+5. Bring the cluster back up
+6. Install Hilary 6.5 on a single app node and restart the Hilary service. This will create the new elasticsearch index and mapping
+7. Install Hilary 6.5 on your other Hilary machines and restart the Hilary service.
+8. Trigger a full re-index by logging into the global admin console and executing the following in the Javascript console:
+
+   ```
+   $.ajax({'type': 'POST', 'url': '/api/search/reindexAll'})
+   ```
+
+  An issue has been identified where [not all content is fully re-indexed](https://github.com/oaeproject/Hilary/issues/900). In case this happens in your environment, it can usually be remedied by running the above reindex command a few times.
 
 
 # Upgrading from OAE 5.0 to OAE 6.0
