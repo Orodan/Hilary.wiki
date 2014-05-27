@@ -42,4 +42,4 @@ Swagger does not support compound logic statements as an expression of parameter
 
 #### No Support for Optional Form Parameters
 
-There is currently no way to document that a form parameter is optional. The `/api/content/reprocessPreviews` endpoint, for example, supports the inclusion of optional filters of various types as form parameters in the request body. Even though individual filters are optional, they are documented as required. (As per item above, there is also no way to document that individual filters may be repeated.)
+There is currently no way to document that a form parameter is optional. The `/api/content/reprocessPreviews` endpoint, for example, supports the inclusion of optional filters of various types as form parameters in the request body. Even though individual filters are optional, they are documented as required.
