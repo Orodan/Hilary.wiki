@@ -39,3 +39,7 @@ The Swagger user interface does not support arrays as form parameters for POST r
 #### No Support for Compound Logic in Parameter Requirements
 
 Swagger does not support compound logic statements as an expression of parameter requirements. A POST request to `/api/tenant/{alias}`, for example, requires that the body parameter include _either_ a new display name _or_ a new hostname. As there is no way to formally express this requirement using Swagger, both parameters have been formally documented as optional.
+
+#### No Support for Optional Form Parameters
+
+There is currently no way to document that a form parameter is optional. The `/api/content/reprocessPreviews` endpoint, for example, supports the inclusion of optional filters of various types as form parameters in the request body. Even though individual filters are optional, they are documented as required. (As per item above, there is also no way to document that individual filters may be repeated.)
