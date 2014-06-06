@@ -24,9 +24,13 @@ As a consequence of this limitation, mapped responses have been documented using
         {widgetName} (WidgetConfig): Configuration data for the named widget
     }
 
+https://github.com/wordnik/swagger-spec/issues/38
+
 #### No Support for Repeated Parameters
 
 The Swagger user interface does not support input of more than one instance of a repeatable parameter such as the `files` query parameter to `/api/ui/staticbatch`. The live interface only allows a single instance of the query parameter to be included with a request.
+
+https://github.com/wordnik/swagger-ui/issues/118
 
 #### No Support for Flexible Types
 
@@ -48,6 +52,4 @@ There is currently no way to document that a form parameter is optional. The `/a
 
 There is currently no way to document that a body parameter is optional. The `/api/content/create` endpoint, for example, only requires a `link` parameter when the user is creating a link. That parameter is not needed for files or collaborative documents, but the Swagger UI requires it in those cases anyway.
 
-#### No Quotation Marks in Parameter Descriptions
-
-At least with the current parser, quotation marks cannot be used within parameter descriptions.
+This is because swagger expects there only to ever be one body parameter for a request, which is named `body` and is the full JSON POST body.
