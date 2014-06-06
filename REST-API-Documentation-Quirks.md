@@ -39,3 +39,10 @@ Some REST endpoints support multiple types for the same input parameter. The `/a
 #### No Support for Compound Logic in Parameter Requirements
 
 Swagger does not support compound logic statements as an expression of parameter requirements. A POST request to `/api/tenant/{alias}`, for example, requires that the body parameter include _either_ a new display name _or_ a new hostname. As there is no way to formally express this requirement using Swagger, both parameters have been formally documented as optional.
+
+#### No Support for Optional Form Parameters
+
+Although form parameters are not, in general, optional, Swagger considers the binary contents of an uploaded file as a form parameter. The OAE `/api/content/create` endpoint only requires binary contents if the new content is of type file, but the user interface designates the binary contents as required in all cases.
+
+> Secondary note: the user interface provides a single `<input type="text">` control for accepting a file's binary contents, so using the interface to create actual content may be challenging.
+  
