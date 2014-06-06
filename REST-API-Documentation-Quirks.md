@@ -34,7 +34,7 @@ https://github.com/wordnik/swagger-ui/issues/118
 
 #### No Support for Flexible Types
 
-Some REST endpoints support multiple types for the same input parameter. The `/api/tenant/start` endpoint, for example, accept as an `aliases` parameter value either a single string or an array of strings. Swagger does not support this flexibility. Such instances have been documented as a single string.
+Some REST endpoints support multiple types for the same input parameter. The `/api/tenant/start` endpoint, for example, accept as an `aliases` parameter value either a single string or an array of strings. Swagger does not support this flexibility. Such instances have been documented as arrays of strings.
 
 #### No Support for Compound Logic in Parameter Requirements
 
