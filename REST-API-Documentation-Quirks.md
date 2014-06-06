@@ -42,7 +42,7 @@ Swagger does not support compound logic statements as an expression of parameter
 
 #### No Support for Optional Form Parameters
 
-Although form parameters are not, in general, optional, Swagger considers the binary contents of an uploaded file as a form parameter. The OAE `/api/content/create` endpoint only requires binary contents if the new content is of type file, but the user interface designates the binary contents as required in all cases.
+Although form parameters are not, in general, optional, Swagger considers the binary contents of an uploaded file as a form parameter. The OAE `/api/content/create` endpoint only requires binary contents if the new content is of type `file`, but the user interface designates the binary contents as required in all cases.
 
 > Secondary note: the user interface provides a single `<input type="text">` control for accepting a file's binary contents, so using the interface to create actual content may be challenging.
   
