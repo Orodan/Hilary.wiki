@@ -1,3 +1,54 @@
+### (DRAFT) OAE Falcon (Version 7 - 18 June 2014)
+
+The Apereo Open Academic Environment (OAE) project team is extremely proud to announce the next major release of the Apereo Open Academic Environment; OAE Falcon, or OAE 7.
+
+OAE Falcon comes with a complete overhaul of the OAE email notification experience, as well as a more complete set of utilities for user and system management.
+
+#### Changelog
+
+**Email Preferences**
+
+A frequent request from OAE users is to provide greater control over when the receive email. OAE Falcon provides the ability for users to specify how often they wish to receive email:
+
+* *Immediately* - When selected, users will receive an e-mail at most every 15 minutes containing all the notifications the user received since the last email
+* *Daily* - When selected, users will receive an e-mail once per day containing all the notifications the user received in the last 24 hours
+* *Weekly* - When selected, users will receive an e-mail once per week containing all the notifications the user received in the last 7 days
+
+Regardless of the email preference, users can still access their notifications from the OAE user interface in real-time as they occur.
+
+**Email Templates**
+
+The e-mail templates have been complete overhauled to give gorgeous designs inside your inbox. When recent notifications are sent by e-mail, the design will be more consistent with what is seen in the regular OAE user interface.
+
+**User Management**
+
+OAE Falcon provides the ability for global and tenant administrators to create, search, update and become users from the administration user interface, greatly enhancing an administrator's ability to support their users.
+
+**System Maintenance**
+
+In addition to an enhanced set of tools for managing users, OAE Falcon improves administration for the Global Administrator by providing tools to reindex items in the search index and reprocess content previews based on content and revision filters.
+
+#### Try it out
+
+OAE Falcon can be experienced on the project's QA server at http://oae.oae-qa0.oaeproject.org. It is worth noting that this server is actively used for testing and will be wiped and redeployed every night.
+
+The source code has been tagged with version numbers 7.0.0 and can be downloaded from the following repositories:
+
+Back-end: https://github.com/oaeproject/Hilary/tree/7.0.0
+Front-end: https://github.com/oaeproject/3akai-ux/tree/7.0.0
+
+Documentation on how to install the system can be found at https://github.com/oaeproject/Hilary/blob/7.0.0/README.md.
+
+Instruction on how to upgrade an OAE installation from version 6.0 to version 7.0 can be found at https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide.
+
+The repository containing all deployment scripts can be found at https://github.com/oaeproject/puppet-hilary.
+
+
+
+***
+
+
+
 ### OAE Emperor Penguin (Version 6 - 9 April 2014)
 
 The Apereo Open Academic Environment (OAE) project team is extremely proud to announce the next major release of the Apereo Open Academic Environment; OAE Emperor Penguin or OAE 6.
