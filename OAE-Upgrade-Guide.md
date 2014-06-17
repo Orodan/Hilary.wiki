@@ -8,14 +8,11 @@
 
 # (Not released yet) Upgrading from OAE 6.5 to OAE 7.0
 
-## Shibboleth
+## CQL Migration
 
-* OAE now requires you to run the [Shibboleth SP](https://wiki.shibboleth.net/confluence/display/SHIB2/NativeSPConfiguration) software in combination with [Apache httpd](http://httpd.apache.org/).
-* See wiki doc (TODO)
+OAE 7.0 adds a new property to user profiles: `emailPreference`. It needs to be added to the user profile by running the following schema change using `cqlsh` before you start up Hilary version 7.0:
 
-## CAS Attribute mapping
-
-* The templating engine has changed. Change `<%= displayName %>` to `{displayName}`
+`ALTER TABLE "Principals" ADD "emailPreference" text;`
 
 # Upgrading from OAE 6.4 to OAE 6.5
 
@@ -167,3 +164,16 @@ OAE 4.4 introduces search indexing and preview processing enhancements that requ
         }
     });
     ```
+
+# Work In Progress
+
+This is a placeholder for un-released works in progress that will require migration when they are finally released. None of these steps need to be completed until they appear under an actual upgrade section.
+
+## Shibboleth
+
+* OAE now requires you to run the [Shibboleth SP](https://wiki.shibboleth.net/confluence/display/SHIB2/NativeSPConfiguration) software in combination with [Apache httpd](http://httpd.apache.org/).
+* See wiki doc (TODO)
+
+## CAS Attribute mapping
+
+* The templating engine for CAS attribute mappings has changed. Change `<%= displayName %>` to `{displayName}`
