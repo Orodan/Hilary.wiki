@@ -12,7 +12,9 @@
 
 OAE 7.0 adds a new property to user profiles: `emailPreference`. It needs to be added to the user profile by running the following schema change using `cqlsh` before you start up Hilary version 7.0:
 
-`ALTER TABLE "Principals" ADD "emailPreference" text;`
+```sql
+ALTER TABLE "Principals" ADD "emailPreference" text;
+```
 
 # Upgrading from OAE 6.4 to OAE 6.5
 
