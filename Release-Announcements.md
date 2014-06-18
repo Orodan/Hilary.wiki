@@ -8,9 +8,9 @@ OAE Falcon comes with a complete overhaul of the OAE email notification experien
 
 **Email Preferences**
 
-A frequent request from OAE users is to provide greater control over when the receive email. OAE Falcon provides the ability for users to specify how often they wish to receive email:
+A frequent request from OAE users is to provide greater control over how often they receive email. OAE Falcon provides the ability for users to specify how often they wish to receive email:
 
-* *Immediately* - When selected, users will receive an e-mail at most every 15 minutes containing all the notifications the user received since the last email
+* *Immediately* - When selected, users will receive an e-mail immediately after an important activity has taken place. When multiple important activities happen in quick succession, they are aggregated into a single e-mail
 * *Daily* - When selected, users will receive an e-mail once per day containing all the notifications the user received in the last 24 hours
 * *Weekly* - When selected, users will receive an e-mail once per week containing all the notifications the user received in the last 7 days
 
@@ -18,11 +18,21 @@ Regardless of the email preference, users can still access their notifications f
 
 **Email Templates**
 
-The e-mail templates have been completely overhauled to give gorgeous designs inside your inbox. When recent notifications are sent by e-mail, the design will be more consistent with what is seen in the regular OAE user interface.
+The e-mail templates have been completely overhauled to provide a gorgeous design inside your inbox. When recent notifications are sent by e-mail, the design will be more consistent with what is seen in the regular OAE user interface as well as take on the branding configuration of your institution.
+
+In addition to being branded to an institution, the e-mail templates are now completely translated using the standard Crowdin translation approach.
+
+All of this greatly simplifies the maintenance of e-mail templates in Apereo OAE.
 
 **User Management**
 
-OAE Falcon provides the ability for global and tenant administrators to create, search, update and become users from the administration user interface, greatly enhancing an administrator's ability to support their users.
+OAE Falcon provides the ability for global and tenant administrators to perform a variety of maintenance tasks to help support their users, including:
+
+* "Become" a user, allowing an administrator to browse the tenant on behalf of the user
+* Reset user account passwords
+* Update user profile information and visibility
+* Create new user accounts
+* Search all user accounts in the tenant
 
 **System Maintenance**
 
