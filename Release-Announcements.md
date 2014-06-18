@@ -18,7 +18,7 @@ Regardless of the email preference, users can still access their notifications f
 
 **Email Templates**
 
-The e-mail templates have been complete overhauled to give gorgeous designs inside your inbox. When recent notifications are sent by e-mail, the design will be more consistent with what is seen in the regular OAE user interface.
+The e-mail templates have been completely overhauled to give gorgeous designs inside your inbox. When recent notifications are sent by e-mail, the design will be more consistent with what is seen in the regular OAE user interface.
 
 **User Management**
 
