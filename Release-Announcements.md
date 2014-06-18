@@ -48,7 +48,7 @@ OAE Falcon can be experienced on the project's QA server at http://oae.oae-qa0.o
 
 The source code has been tagged with version numbers 7.0.0 and can be downloaded from the following repositories:
 
-Back-end: https://github.com/oaeproject/Hilary/tree/7.0.0
+Back-end: https://github.com/oaeproject/Hilary/tree/7.0.0  
 Front-end: https://github.com/oaeproject/3akai-ux/tree/7.0.0
 
 Documentation on how to install the system can be found at https://github.com/oaeproject/Hilary/blob/7.0.0/README.md.
@@ -89,7 +89,7 @@ OAE Emperor Penguin can be experienced on the project's QA server at http://oae.
 
 The source code has been tagged with version numbers 6.0.0 and can be downloaded from the following repositories:
 
-Back-end: https://github.com/oaeproject/Hilary/tree/6.0.0
+Back-end: https://github.com/oaeproject/Hilary/tree/6.0.0  
 Front-end: https://github.com/oaeproject/3akai-ux/tree/6.0.0
 
 Documentation on how to install the system can be found at https://github.com/oaeproject/Hilary/blob/6.0.0/README.md.
@@ -128,7 +128,7 @@ OAE Desert Sparrow can be experienced on the project's QA server at http://oae.o
 
 The source code has been tagged with version numbers 5.0.0 and can be downloaded from the following repositories:
 
-Back-end: https://github.com/oaeproject/Hilary/tree/5.0.0
+Back-end: https://github.com/oaeproject/Hilary/tree/5.0.0  
 Front-end: https://github.com/oaeproject/3akai-ux/tree/5.0.0
 
 Documentation on how to install the system can be found at https://github.com/oaeproject/Hilary/blob/5.0.0/README.md.
