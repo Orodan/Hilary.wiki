@@ -32,7 +32,7 @@ The Swagger user interface does not support input of more than one instance of a
 
 https://github.com/wordnik/swagger-ui/issues/118
 
-#### No Support for Flexible Types
+#### No Support for Flexible Input Types
 
 Some REST endpoints support multiple types for the same input parameter. The `/api/tenant/start` endpoint, for example, accept as an `aliases` parameter value either a single string or an array of strings. Swagger does not support this flexibility. Such instances have been documented as arrays of strings.
 
