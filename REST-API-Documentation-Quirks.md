@@ -49,4 +49,8 @@ Although form parameters are not, in general, optional, Swagger considers the bi
 #### No Support for Flexible Model Types
 
 Swagger does not allow properties of defined models to support multiple types. For example, the `defaultValue` property of the model returned in the OAE `/api/config/schema` endpoint is of a type matched to the particular configuration element (e.g. a Boolean, a text string, etc.). All such properties are currently documented as strings.
+
+#### No Support for Empty Objects as Models
+
+It is not possible to define a model as an empty object. Although this capability would seem to be of little use, the configuration values returned by the OAE `/api/config/` endpoint all contain a `title` property that is always (at least for now?) an empty object. Such objects are documented as containing a single `null` property of type `void`.
   
