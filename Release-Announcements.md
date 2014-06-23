@@ -1,4 +1,4 @@
-### (DRAFT) OAE Falcon (Version 7 - 18 June 2014)
+### OAE Falcon (Version 7 - 23 June 2014)
 
 The Apereo Open Academic Environment (OAE) project team is extremely proud to announce the next major release of the Apereo Open Academic Environment; OAE Falcon, or OAE 7.
 
