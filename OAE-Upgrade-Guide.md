@@ -1,6 +1,6 @@
 # Table of Contents
 
-1. (Not released yet) [Upgrading from OAE 6.5 to OAE 7.0](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-65-to-oae-70)
+1. [Upgrading from OAE 6.5 to OAE 7.0](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-65-to-oae-70)
 2. [Upgrading from OAE 6.4 to OAE 6.5](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-64-to-oae-65)
 3. [Upgrading from OAE 5.0 to OAE 6.0](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-50-to-oae-60)
 4. [Upgrading from OAE 4.4 to OAE 5.0](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-44-to-oae-50)
