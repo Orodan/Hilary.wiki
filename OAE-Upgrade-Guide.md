@@ -6,7 +6,7 @@
 4. [Upgrading from OAE 4.4 to OAE 5.0](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-44-to-oae-50)
 5. [Upgrading from OAE 4.3 to OAE 4.4](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-43-to-oae-44)
 
-# (Not released yet) Upgrading from OAE 6.5 to OAE 7.0
+# Upgrading from OAE 6.5 to OAE 7.0
 
 ## CQL Migration
 
