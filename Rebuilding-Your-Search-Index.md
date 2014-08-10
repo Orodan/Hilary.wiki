@@ -13,8 +13,7 @@ The OAE search index can be rebuilt from scratch. If a disk failure results in l
     * If this is just a rebuild while not upgrading, you can simply restart the remaining servers
     * At this point, all search queries performed by users will succeed, but will be **empty**. This includes search queries performed from the search page, auto-suggest (e.g., Searching for users to share content with) and *Narrow by keyword* search functionality within libraries. Standard Library functionality will not be affected.
 4. Log in to the global administration UI as a global administrator
-5. Using your web browser developer console (e.g., Chrome console or FireFox console), use jQuery to invoke the `/api/search/reindexAll` endpoint:
-    * `$.post('/api/search/reindexAll');`
+5. Navigate to Maintenance > Search, and click the "Reindex the search index" button
 6. Monitor your application logs as search re-indexing tasks are distributed around the cluster
     * There should be entries in the logs indicating that search documents are being indexed
 
