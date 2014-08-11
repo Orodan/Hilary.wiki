@@ -6,6 +6,13 @@
 4. [Upgrading from OAE 4.4 to OAE 5.0](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-44-to-oae-50)
 5. [Upgrading from OAE 4.3 to OAE 4.4](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-43-to-oae-44)
 
+# Upgrading from OAE 7.2 to OAE 7.3 (provisional documentation)
+
+## Cassandra / DataStax Enterprise upgrade
+
+Although not technically required, the OAE team now recommends that you upgrade your Cassandra installation to 2.0.x (tested with 2.0.8) or if you're running DSE upgrade to 4.5.x (tested with 4.5.0)
+
+
 # Upgrading from OAE 6.5 to OAE 7.0
 
 ## CQL Migration
