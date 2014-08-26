@@ -12,7 +12,7 @@
 
 ## Migration
 
-If you have an "deleted" tenants, you will need to remove them from the database manually.
+If you have any "deleted" tenants, you will need to remove them from the database manually.
 You can list all your tenants by executing:
 ```
 cqlsh;
@@ -23,11 +23,10 @@ cqlsh;
        oae |   True |      Tenant | tenant1.vagrant.oae:8123 |    True
 > delete from "Tenant" where "alias"='oae';
 ```
-If you don't have any deleted tenants you can ignore this.
 
 You will also need to drop the `deleted` column from the `Tenant` columnfamily. This can be done by executing:
 
-   `cqlsh -k <keyspace> -f etc/migration//7.2-to-8.0/tenants.cql3`
+   `cqlsh -k <keyspace> -f etc/migration/7.2-to-8.0/tenants.cql3`
 
 
 # Upgrading from OAE 7.1 to OAE 7.2
