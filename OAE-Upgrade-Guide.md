@@ -28,6 +28,10 @@ You will also need to drop the `deleted` column from the `Tenant` columnfamily. 
 
    `cqlsh -k <keyspace> -f etc/migration/7.2-to-8.0/tenants.cql3`
 
+## CAS Authentication
+
+Tenants using CAS authentication need to change the configuration. The base path has been removed; a full url should be provided. For example: `https://login.institution.edu/cas`. If your CAS server supports SAML to release user attributes, please tick the `useSaml` property and set the `validationPath` to `/samlValidate`.
+
 
 # Upgrading from OAE 7.1 to OAE 7.2
 
