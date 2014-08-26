@@ -41,7 +41,7 @@ Although not technically required, the OAE team now recommends that you upgrade 
 
 You will need to upgrade your etherpad instances to an [unreleased version](https://github.com/ether/etherpad-lite/commit/e34a4ea4ee5939d0e38436299793793763b198be). This will be 1.4.0 + an extra set of commits.
 
-You will also need to upgrade the [`ep_oae` etherpad plugin to 8.0.0](https://github.com/oaeproject/ep_oae/tree/8.0.0)
+You will also need to upgrade the [`ep_oae` etherpad plugin to 8.0.0](https://github.com/oaeproject/ep_oae/tree/8.0.0). Depending on where you run your RabbitMQ servers, you'll need to tweak Etherpad's settings.json file. See the [Etherpad lite section in Hilary's README](https://github.com/oaeproject/Hilary#etherpad-lite) for more information.
 
 
 # Upgrading from OAE 6.5 to OAE 7.0
