@@ -1,16 +1,47 @@
 # Table of Contents
 
-1. [Upgrading from OAE 6.5 to OAE 7.0](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-65-to-oae-70)
-2. [Upgrading from OAE 6.4 to OAE 6.5](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-64-to-oae-65)
-3. [Upgrading from OAE 5.0 to OAE 6.0](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-50-to-oae-60)
-4. [Upgrading from OAE 4.4 to OAE 5.0](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-44-to-oae-50)
-5. [Upgrading from OAE 4.3 to OAE 4.4](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-43-to-oae-44)
+1. [Upgrading from OAE 7.2 to OAE 8.0](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-72-to-oae-80)
+2. [Upgrading from OAE 7.1 to OAE 7.2](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-71-to-oae-72)
+3. [Upgrading from OAE 6.5 to OAE 7.0](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-65-to-oae-70)
+4. [Upgrading from OAE 6.4 to OAE 6.5](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-64-to-oae-65)
+5. [Upgrading from OAE 5.0 to OAE 6.0](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-50-to-oae-60)
+6. [Upgrading from OAE 4.4 to OAE 5.0](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-44-to-oae-50)
+7. [Upgrading from OAE 4.3 to OAE 4.4](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-43-to-oae-44)
 
-# Upgrading from OAE 7.2 to OAE 7.3 (provisional documentation)
+# Upgrading from OAE 7.2 to OAE 8.0
+
+## Migration
+
+If you have an "deleted" tenants, you will need to remove them from the database manually.
+You can list all your tenants by executing:
+```
+cqlsh;
+> use <keyspace>;
+> select * from "Tenant";
+     alias | active | displayName | host                     |  deleted  
+    -------+--------+-------------+--------------------------+---------
+       oae |   True |      Tenant | tenant1.vagrant.oae:8123 |    True
+> delete from "Tenant" where "alias"='oae';
+```
+If you don't have any deleted tenants you can ignore this.
+
+You will also need to drop the `deleted` column from the `Tenant` columnfamily. This can be done by executing:
+
+   `cqlsh -k <keyspace> -f etc/migration//7.2-to-8.0/tenants.cql3`
+
+
+# Upgrading from OAE 7.1 to OAE 7.2
 
 ## Cassandra / DataStax Enterprise upgrade
 
 Although not technically required, the OAE team now recommends that you upgrade your Cassandra installation to 2.0.x (tested with 2.0.8) or if you're running DSE upgrade to 4.5.x (tested with 4.5.0)
+
+
+## Etherpad Upgrade
+
+You will need to upgrade your etherpad instances to an [unreleased version](https://github.com/ether/etherpad-lite/commit/e34a4ea4ee5939d0e38436299793793763b198be). This will be 1.4.0 + an extra set of commits.
+
+You will also need to upgrade the [`ep_oae` etherpad plugin to 8.0.0](https://github.com/oaeproject/ep_oae/tree/8.0.0)
 
 
 # Upgrading from OAE 6.5 to OAE 7.0
