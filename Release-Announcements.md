@@ -21,6 +21,10 @@ TODO
 **REST API Documentation**
 
 TODO
+- OAE Griffin introduces a REST API documentation framework and fully document OAE REST APIs
+- Based on a REST API documentation specification called Swagger [link], and offers a nice interactive UI where the documentation can be viewed and the REST APIs can be tried
+- Next to the internal API documentation
+- Ideal for widget development and integration
 
 **Office documents**
 
@@ -39,7 +43,7 @@ TODO
 
 TODO
 
-**Icons
+**Icons**
 
 The icons used in OAE Griffin have been upgraded from FontAwesome 3 to FontAwesome 4, allowing for a wider variety of icons to be used in widget development and slightly improving the display of all icons.
 
