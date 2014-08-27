@@ -32,6 +32,14 @@ You will also need to drop the `deleted` column from the `Tenant` columnfamily. 
 
 Tenants using CAS authentication need to change the configuration. The base path has been removed; a full url should be provided. For example: `https://login.institution.edu/cas`. If your CAS server supports SAML to release user attributes, please tick the `useSaml` property and set the `validationPath` to `/samlValidate`.
 
+## Admin Login
+
+Depending on how you configured your default authentication settings, you might need to enable "local" authentication for your admin tenant. This can be done on the command-line with a tool like oaesh.
+```
+npm install -g oaesh
+oaesh --url https://admin.oae.com --user administrator
+config-set -k "oae-authentication/local/enabled=true"
+```
 
 # Upgrading from OAE 7.1 to OAE 7.2
 
