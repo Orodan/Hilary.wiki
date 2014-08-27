@@ -44,9 +44,9 @@ It is now possible to pick up and use SAML attributes released by a CAS authenti
 
 **Icons**
 
-The icons used in OAE Griffin have been upgraded from FontAwesome 3 to FontAwesome 4.3, allowing for a wider variety of icons to be used in widget development and slightly improving the display of all icons.
+The icons used in OAE Griffin have been upgraded from FontAwesome 3 to FontAwesome 4.3, allowing for a wider variety of icons to be used in widget development.
 
-**Cassandra**
+**Apache Cassandra**
 
 OAE Griffin has been upgraded from Apache Cassandra 1.2.15 to Apache Cassandra 2.0.8, bringing a range of performance improvements, as well as the possibility of setting up simple database transactions.
 
