@@ -1,5 +1,6 @@
 # Table of Contents
 
+1. [Upgrading from OAE 8.0 to 8.0.2](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-80-to-oae-802)
 1. [Upgrading from OAE 7.2 to OAE 8.0](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-72-to-oae-80)
 2. [Upgrading from OAE 7.1 to OAE 7.2](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-71-to-oae-72)
 3. [Upgrading from OAE 6.5 to OAE 7.0](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-65-to-oae-70)
@@ -7,6 +8,10 @@
 5. [Upgrading from OAE 5.0 to OAE 6.0](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-50-to-oae-60)
 6. [Upgrading from OAE 4.4 to OAE 5.0](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-44-to-oae-50)
 7. [Upgrading from OAE 4.3 to OAE 4.4](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-43-to-oae-44)
+
+# Upgrading from OAE 8.0 to OAE 8.0.2
+
+Although not required, installing the [Open Sans fonts](www.fontsquirrel.com/fonts/open-sans) on the preview processor machines will result in better preview images for collaborative documents.
 
 # Upgrading from OAE 7.2 to OAE 8.0
 
