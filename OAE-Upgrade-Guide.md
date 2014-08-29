@@ -11,7 +11,7 @@
 
 # Upgrading from OAE 8.0 to OAE 8.0.2
 
-Although not required, installing the [Open Sans fonts](www.fontsquirrel.com/fonts/open-sans) on the preview processor machines will result in better preview images for collaborative documents.
+Although not required, installing the [Open Sans fonts](http://www.fontsquirrel.com/fonts/open-sans) on the preview processor machines will result in better preview images for collaborative documents.
 
 # Upgrading from OAE 7.2 to OAE 8.0
 
