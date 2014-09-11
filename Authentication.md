@@ -122,7 +122,7 @@ Google authentication should now be enabled for your tenant.
 
 ## Twitter authentication
 
-Let users authenticate with their Twitter account. You will need to register an application on the [Twitter Developer Website](https://dev.twitter.com/apps) and provide the consumer key and secret in the admin UI.
+Let users authenticate with their Twitter account. You will need to register an application on the [Twitter Developer Website](https://dev.twitter.com/apps). When registering the app specify the callback url as `https://<your-tenant>.oaeproject.org/api/auth/twitter/callback` and provide the API key and secret from twitter in the OAE admin UI.
 
 ## Facebook authentication
 
