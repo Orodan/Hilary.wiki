@@ -12,7 +12,7 @@
 
 # Upgrading from OAE 8.0.2 to OAE 9.0 (provisional)
 
-## Migration
+## Data migration
 
 Run the migration script from the Hilary folder:
 `node etc/migration/8.0-to-9.0/groupcreated.js`
