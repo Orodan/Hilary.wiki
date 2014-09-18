@@ -18,6 +18,10 @@ Run the migration script from the Hilary folder:
 `node etc/migration/8.0-to-9.0/groupcreated.js`
 This script will add a `created` and `createdBy` column to the `Principals` column family
 
+## Tenant Timezone
+
+Timezone configuration has moved from `OAE Principals module` to `OAE Tenants module` in the admin interface and needs to be reconfigured for each tenant. 
+
 ## Shibboleth
 
 Shibboleth authentication has been completely refactored so that 1 Service Provider entity can support all your tenants. It will require:
