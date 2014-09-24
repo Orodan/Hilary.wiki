@@ -1,3 +1,56 @@
+### OAE Heron (Version 9 - 24 September 2014)
+
+The Apereo Open Academic Environment (OAE) project team is extremely proud to announce the next major release of the Apereo Open Academic Environment; OAE Heron or OAE 9.
+
+OAE Heron is a game-changing release that introduces the long awaited folders functionality, allowing for sets of content items to be collected, organised, shared and curated. OAE Heron also provides full support for Shibboleth access management federations and brings improvements to activities, (email) notifications and the REST API documentation. Next to that, OAE Heron also ships with a wide range of overall usability improvements.
+
+#### Changelog
+
+**Folders**
+
+
+
+**Shibboleth federations**
+
+
+
+**Email notifications**
+
+
+
+**Unread notifications**
+
+
+
+**Activity improvements**
+
+
+
+**REST API documentation**
+
+
+
+#### Try it out
+
+OAE Griffin can be tried out on the project's QA server at http://oae.oae-qa0.oaeproject.org. It is worth noting that this server is actively used for testing and will be wiped and redeployed every night.
+
+The source code has been tagged with version number 9.0.0 and can be downloaded from the following repositories:
+
+Back-end: https://github.com/oaeproject/Hilary/tree/9.0.0  
+Front-end: https://github.com/oaeproject/3akai-ux/tree/9.0.0
+
+Documentation on how to install the system can be found at https://github.com/oaeproject/Hilary/blob/9.0.0/README.md.
+
+Instruction on how to upgrade an OAE installation from version 8 to version 9 can be found at https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide.
+
+The repository containing all deployment scripts can be found at https://github.com/oaeproject/puppet-hilary.
+
+
+
+***
+
+
+
 ### OAE Griffin (Version 8 - 26 August 2014)
 
 The Apereo Open Academic Environment (OAE) project team is excited to announce the next major release of the Apereo Open Academic Environment; OAE Griffin or OAE 8.
