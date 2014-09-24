@@ -32,7 +32,9 @@ The display of email notifications on mobile devices has also been improved sign
 
 **Activity improvements**
 
-// TODO
+OAE Heron offers more descriptive activity summaries, especially in the area of content creation. These will for example provide a much better overview of the context in which an activity happened.
+
+Next to that, OAE Heron will also ensure that the indication for the number of unread notifications a user has is always completely accurate.
 
 **REST API documentation**
 
