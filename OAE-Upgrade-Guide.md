@@ -14,9 +14,13 @@
 
 ## Data migration
 
-Run the migration script from the Hilary folder:
-`node etc/migration/8.0-to-9.0/groupcreated.js`
-This script will add a `created` and `createdBy` column to the `Principals` column family
+Run the migration script that will add a `previews` column to the `Folders` column family on one of your database nodes:
+
+  `cqlsh -k <keyspace> -f etc/migration/8.0-to-9.0/folders.cql3`
+
+Run the migration script that will add a `created` and `createdBy` column to the `Principals` column family from a Hilary folder:
+
+   `node etc/migration/8.0-to-9.0/groupcreated.js`
 
 ## Tenant Timezone
 
