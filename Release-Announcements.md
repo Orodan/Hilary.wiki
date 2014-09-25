@@ -42,7 +42,7 @@ OAE Heron continues to build on the REST API documentation that was introduced i
 
 #### Try it out
 
-OAE Griffin can be tried out on the project's QA server at http://oae.oae-qa0.oaeproject.org. It is worth noting that this server is actively used for testing and will be wiped and redeployed every night.
+OAE Heron can be tried out on the project's QA server at http://oae.oae-qa0.oaeproject.org. It is worth noting that this server is actively used for testing and will be wiped and redeployed every night.
 
 The source code has been tagged with version number 9.0.0 and can be downloaded from the following repositories:
 
