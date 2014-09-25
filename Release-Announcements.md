@@ -10,11 +10,11 @@ OAE Heron is a landmark release that introduces the long awaited folders functio
 
 Using the personal and group libraries, Apereo OAE has always allowed collaboration to grow organically, reflecting how most of our collaborations work in real life. Individual content items could be shared with people and groups, making those items available in their respective libraries. This has always tested extremely well in usability testing, and not requiring the organisation of items upfront has been considered to reduce the obstacles to collaboration.
 
-However, sustained usage and usability testing have also highlighted a number of challenges with this approach. First of all, it was difficult to group items that logically belong together (e.g. a set of field trip pictures) and share and interact with them as a single unit. Next to that, heavy use of the system was showing that libraries could become quite hard to manage and were clearly lacking some form of organisation.
+However, sustained usage and usability testing have also highlighted a number of challenges with this approach. First of all, it was difficult to group items that logically belong together (e.g. a set of field trip pictures) and share and interact with them as a single unit. Next to that, heavy use of the system was showing that libraries could become quite hard to manage over time and were clearly lacking some form of organisation.
 
 Therefore, OAE introduces the long-awaited folders functionality, a feature we've been working on for an extended period of time and has gone through many rounds of usability testing. OAE Folders allow for a set of content items to be grouped into a folder. This folder can be shared with other people and groups and has its own permissions and metadata. A folder also has its own thumbnail picture based on the items inside of the folder and folders will generate helpful activities, notifications and emails.
 
-OAE folders also stay true to the OAE philosophy, and content items are never bound to a folder. This means that the items in a folder can still be used as an individual content and can be shared, discussed, etc. individually. This also means that a content item can belong to multiple folders at the same time, opening the door for re-mixing content items and content curation, allowing new interesting folders to be created from existing folders and content items.
+OAE folders also stay true to the OAE philosophy, and therefore content items are never bound to a folder. This means that the items in a folder can still be used as an independent item and can be shared, discussed, etc. individually. This also means that a content item can belong to multiple folders at the same time, opening the door for re-mixing content items and content curation, allowing new interesting folders to be created from existing folders and content items.
 
 Whilst maintaining the ability to grow collaboration organically, OAE Folders allow for a better and more logical organisation of content items and open the door to many interesting content re-use scenarios.
 
@@ -34,11 +34,11 @@ The display of email notifications on mobile devices has also been improved sign
 
 OAE Heron offers more descriptive activity summaries, especially in the area of content creation. These will for example provide a much better overview of the context in which an activity happened.
 
-Next to that, OAE Heron will also ensure that the indication for the number of unread notifications a user has is always completely accurate.
+Next to that, OAE Heron will also ensure that the indicator for the number of unread notifications a user has is always completely accurate.
 
 **REST API documentation**
 
-OAE Heron brings further improvements to the REST API documentation that was introduced in OAE Griffin. It makes all possible responses for each of the REST endpoints are available through the documentation UI and further improves the quality of the available documentation.
+OAE Heron continues to build on the REST API documentation that was introduced in OAE Griffin. It makes all possible responses for each of the REST endpoints available through the documentation UI and further improves the quality of the available documentation.
 
 #### Try it out
 
