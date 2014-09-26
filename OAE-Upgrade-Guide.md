@@ -26,6 +26,11 @@ Run the migration script that will add a `created` and `createdBy` column to the
 
 Timezone configuration has moved from `OAE Principals module` to `OAE Tenants module` in the admin interface and needs to be reconfigured for each tenant. 
 
+## CAS Authentication
+
+The syntax for configuring the mapped attribute values has changed. Rather than using the JSP syntax (`<%= attrName %>`), attribute names should be specified by enclosing them with curly braces.
+For example, an old configured value of `<%= mail %>` should become `{mail}`.
+
 ## Shibboleth
 
 Shibboleth authentication has been completely refactored so that 1 Service Provider entity can support all your tenants. It will require:
