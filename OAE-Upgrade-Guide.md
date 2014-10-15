@@ -1,14 +1,27 @@
 # Table of Contents
 
-1. [Upgrading from OAE 8.0 to 9.0](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-80-to-oae-90)
-2. [Upgrading from OAE 8.0 to 8.0.2](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-80-to-oae-802)
-3. [Upgrading from OAE 7.2 to OAE 8.0](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-72-to-oae-80)
-4. [Upgrading from OAE 7.1 to OAE 7.2](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-71-to-oae-72)
-5. [Upgrading from OAE 6.5 to OAE 7.0](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-65-to-oae-70)
-6. [Upgrading from OAE 6.4 to OAE 6.5](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-64-to-oae-65)
-7. [Upgrading from OAE 5.0 to OAE 6.0](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-50-to-oae-60)
+1. [Upgrading from OAE 9.1 to 9.2](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-91-to-oae-92)
+2. [Upgrading from OAE 8.0 to 9.0](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-80-to-oae-90)
+3. [Upgrading from OAE 8.0 to 8.0.2](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-80-to-oae-802)
+4. [Upgrading from OAE 7.2 to OAE 8.0](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-72-to-oae-80)
+5. [Upgrading from OAE 7.1 to OAE 7.2](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-71-to-oae-72)
+6. [Upgrading from OAE 6.5 to OAE 7.0](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-65-to-oae-70)
+7. [Upgrading from OAE 6.4 to OAE 6.5](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-64-to-oae-65)
+8. [Upgrading from OAE 5.0 to OAE 6.0](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-50-to-oae-60)
 8. [Upgrading from OAE 4.4 to OAE 5.0](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-44-to-oae-50)
 9. [Upgrading from OAE 4.3 to OAE 4.4](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-43-to-oae-44)
+
+# Upgrading from OAE 9.1 to OAE 9.2
+
+## Data migration
+
+Run the migration script that will truncate the `LibraryIndex` table. It will be rebuilt on-the-fly:
+
+    `cqlsh -k <keyspace> -f etc/migration/9.1-to-9.2/truncate-libraries.cql`
+
+## Facebook authentication
+
+Unfortunately, Facebook has made a breaking change to their API which breaks how OAE can identify a user. Users who logged in with Facebook will no longer be able to log in to the same user account. If they log in with Facebook post 9.2, a new account will be created. Combined with the knowledge that the usage of Facebook authentication is very low (almost non-existant) for the known OAE tenancies, no code migration has been written.
 
 # Upgrading from OAE 8.0.2 to OAE 9.0
 
