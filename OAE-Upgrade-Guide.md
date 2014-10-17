@@ -19,6 +19,8 @@ Run the migration script that will truncate the `LibraryIndex` table. It will be
 
     `cqlsh -k <keyspace> -f etc/migration/9.1-to-9.2/truncate-libraries.cql`
 
+It's important that you run this script *after* you've upgraded all your app servers to 9.2.0.
+
 ## Facebook authentication
 
 Unfortunately, Facebook has made a breaking change to their API which breaks how OAE can identify a user. Users who logged in with Facebook will no longer be able to log in to the same user account. If they log in with Facebook post 9.2, a new account will be created. Combined with the knowledge that the usage of Facebook authentication is very low (almost non-existant) for the known OAE tenancies, no code migration has been written.
