@@ -98,10 +98,10 @@ Clean the ActivityStreams CF in Cassandra:
  * Truncate the ActivityStreams CF: `cqlsh -2; use oae; truncate ActivityStreams;`
  * Stop Cassandra: `fab -H db0,db1,db2 -P -- service dse stop`
  * Trash the commitlogs and saved caches: `fab -H db0,db1,db2 -P -- rm -rf /var/lib/cassandra/*` (note the `*` removing the entire /var/lib/cassandra will cause permission issues when starting cassandra back up)
- * Start Cassandra: `fab -H db0,db1,db2 -P -- service dse start
+ * Start Cassandra: `fab -H db0,db1,db2 -P -- service dse start`
 
 Redis data:
- * `fab -H cache0,activity-cache0 -P -- redis-cli flushdb
+ * `fab -H cache0,activity-cache0 -P -- redis-cli flushdb`
 
 Restart:
  * Start a (single!) app server: `mco service hilary start -I app0` (might want to check the logs on app0 if everything started up fine. We start a single app server because each app server will try and create queues on startup and you can get otherwise get concurrency issues
