@@ -83,7 +83,10 @@ It's important that the dataload ends without any errors. If some users, groups 
 Now that your data is in Cassandra, its a good idea to take a backup of it so we can restore it for the next test.
 
 ## Taking a cassandra backup
- TODO: See http://www.datastax.com/docs/1.0/operations/backup_restore for now
+
+ Take a snapshot with `fab -H db0,db1,db2 -P -- nodetool -h localhost -p 7199 snapshot oae`
+ 
+ For more info see http://www.datastax.com/documentation/cassandra/2.0/cassandra/operations/ops_backup_takes_snapshot_t.html
 
 ## Restoring a cassandra backup
  TODO: See http://www.datastax.com/docs/1.0/operations/backup_restore for now
