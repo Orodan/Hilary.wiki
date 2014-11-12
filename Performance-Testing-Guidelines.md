@@ -148,7 +148,7 @@ service opscenterd restart
 Once your data has been generated/loaded you can generate a tsung test with [node-oae-tsung](https://github.com/oaeproject/node-oae-tsung) which should be at /opt/node-oae-tsung.
 
 ```
-node main.js -s /opt/OAE-model-loader/scripts -b 10 -o ./name-of-feature-you-are-testing -a baseline.json
+node main.js -s /opt/OAE-model-loader/scripts -b 10 -o ./name-of-feature-you-are-testing -a answers/baseline.json
 ```
 
 That should give you a directory at `/opt/node-oae-tsung/name-of-feature-you-are-testing` with the `tsung.xml` and the properly formatted csv files that tsung can use.
