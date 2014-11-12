@@ -175,5 +175,10 @@ The answers.json file also includes which hosts should be monitored with munin.
 
 ```
 cd /opt/node-oae-tsung/name-of-feature-you-are-testing
-nohup tsung -f tsung.xml -l /usr/share/nginx/www/name-of-feature-you-are-testing start &
+nohup tsung -f tsung.xml -l tsung start &
+```
+
+## Generating tsung reports
+```
+watch -n 120 /usr/lib/tsung/bin/tsung_stats.pl --stats tsung.log
 ```
