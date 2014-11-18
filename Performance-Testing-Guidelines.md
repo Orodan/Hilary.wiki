@@ -98,7 +98,10 @@ RabbitMQ:
  * Reset RabbitMQ from mq0: `rabbitmqctl stop_app && rabbitmqctl reset && rabbitmqctl start_app`
 
 Clean the ActivityStreams CF in Cassandra:
- * Truncate the ActivityStreams CF: `cqlsh -2; use oae; truncate ActivityStreams;`
+ * Truncate the ActivityStreams CF: 
+     cqlsh << EOF 
+     use oae;
+     truncate ActivityStreams;
  * Stop Cassandra: `fab -H db0,db1,db2 -P -- service dse stop`
  * Trash the commitlogs and saved caches: `fab -H db0,db1,db2 -P -- rm -rf /var/lib/cassandra/*` (note the `*` removing the entire /var/lib/cassandra will cause permission issues when starting cassandra back up)
  * Start Cassandra: `fab -H db0,db1,db2 -P -- service dse start`
