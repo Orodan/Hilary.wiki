@@ -103,6 +103,7 @@ Clean the ActivityStreams CF in Cassandra:
 cqlsh << EOF 
 use oae;
 truncate ActivityStreams;
+EOF
 ```
  * Stop Cassandra: `fab -H db0,db1,db2 -P -- service dse stop`
  * Trash the commitlogs and saved caches: `fab -H db0,db1,db2 -P -- rm -rf /var/lib/cassandra/*` (note the `*` removing the entire /var/lib/cassandra will cause permission issues when starting cassandra back up)
