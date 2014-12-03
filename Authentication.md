@@ -35,73 +35,7 @@ Users can login via CAS (Central Authentication Service). They will be redirecte
 
 ## Shibboleth authentication
 
-Users can login on a Shibboleth Identity Provider
-
-### Requirements
-
-Although most of the other strategies require no additional work, Shibboleth requires some initial preparation.
-
-* Java runtime
-* The SAMLParser JAR
-* You will need to specify the path to the JAR in the main config.js file
-* an X509 certificate
-
-You can generate an X509 certificate with the following commands:
-
-```
-cat > cert.cnf <<EOF
-[req]
-prompt=no
-default_bits=2048
-encrypt_key=no
-default_md=sha1
-distinguished_name=dn
-string_mask=MASK:0002
-x509_extensions=ext
-[dn]
-CN=oae.cam.ac.uk
-[ext]
-subjectAltName=DNS:oae.cam.ac.uk
-subjectKeyIdentifier=hash
-EOF
-touch key.pem
-chmod 600 key.pem
-openssl req -config cert.cnf -new -x509 -days 365  -keyout key.pem -out cert.pem
-```
-Replace oae.cam.ac.uk with your domain.
- 
-**Configuration options (in the admin UI):**
-
-* Name
-  * The name that regular users would recognize as their institutional Single Sign On service.
-  * e.g., Testshib
-* IdP URL
-  * The URL where users can be redirected to in order to start the SSO process.
-  * This should be the endpoint where shibboleth supports the HTTP-REDIRECT format.
-  * e.g., https://idp.testshib.org/idp/profile/SAML2/Redirect/SSO
-* IdP Public key
-  * The key that the IdP uses to sign SAML messages.
-  * e.g.,
-
-```
-MIIEDjCCAvagAwIBAgIBADANBgkqhkiG9w0BAQUFADBnMQswCQYDVQQGEwJVUzEVMBMGA1UECBMMUGVubnN5bHZhbmlhMRMwEQYDVQQHEwpQaXR0c2J1cmdoMREwDwYDVQQKEwhUZXN0U2hpYjEZMBcGA1UEAxMQaWRwLnRlc3RzaGliLm9yZzAeFw0wNjA4MzAyMTEyMjVaFw0xNjA4MjcyMTEyMjVaMGcxCzAJBgNVBAYTAlVTMRUwEwYDVQQIEwxQZW5uc3lsdmFuaWExEzARBgNVBAcTClBpdHRzYnVyZ2gxETAPBgNVBAoTCFRlc3RTaGliMRkwFwYDVQQDExBpZHAudGVzdHNoaWIub3JnMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEArYkCGuTmJp9eAOSGHwRJo1SNatB5ZOKqDM9ysg7CyVTDClcpu93gSP10nH4gkCZOlnESNgttg0r+MqL8tfJC6ybddEFB3YBo8PZajKSe3OQ01Ow3yT4I+Wdg1tsTpSge9gEz7SrC07EkYmHuPtd71CHiUaCWDv+xVfUQX0aTNPFmDixzUjoYzbGDrtAyCqA8f9CN2txIfJnpHE6q6CmKcoLADS4UrNPlhHSzd614kR/JYiks0K4kbRqCQF0Dv0P5Di+rEfefC6glV8ysC8dB5/9nb0yh/ojRuJGmgMWHgWk6h0ihjihqiu4jACovUZ7vVOCgSE5Ipn7OIwqd93zp2wIDAQABo4HEMIHBMB0GA1UdDgQWBBSsBQ869nh83KqZr5jArr4/7b+QazCBkQYDVR0jBIGJMIGGgBSsBQ869nh83KqZr5jArr4/7b+Qa6FrpGkwZzELMAkGA1UEBhMCVVMxFTATBgNVBAgTDFBlbm5zeWx2YW5pYTETMBEGA1UEBxMKUGl0dHNidXJnaDERMA8GA1UEChMIVGVzdFNoaWIxGTAXBgNVBAMTEGlkcC50ZXN0c2hpYi5vcmeCAQAwDAYDVR0TBAUwAwEB/zANBgkqhkiG9w0BAQUFAAOCAQEAjR29PhrCbk8qLN5MFfSVk98t3CT9jHZoYxd8QMRLI4j7iYQxXiGJTT1FXs1nd4Rha9un+LqTfeMMYqISdDDI6tv8iNpkOAvZZUosVkUo93pv1T0RPz35hcHHYq2yee59HJOco2bFlcsH8JBXRSRrJ3Q7Eut+z9uo80JdGNJ4/SJy5UorZ8KazGj16lfJhOBXldgrhppQBb0Nq6HKHguqmwRfJ+WkxemZXzhediAjGeka8nz8JjwxpUjAiSWYKLtJhGEaTqCYxCCX2Dw+dOTqUzHOZ7WKv4JXPK5G/Uhr8K/qhmFT2nIQi538n6rVYLeWj8Bbnl+ev0peYzxFyF5sQA==
-```
-
-* Service Provider Entity ID
-  * The Entity ID that will be used to register OAE as a Service Provider with the IdP
-  * It's usually a good idea to take the hostname of where the SP will be running and append /shibboleth to it
-  * e.g., https://oae.cam.ac.uk/shibboleth (Assuming we're running OAE at oae.cam.ac.uk)
-* Service Provider Certificate
-  * An X509  public key (the base64 string from cert.pem without any spaces or line-breaks)
-* Service Provider Certificate subject name
-  * The subject name you used to create the certificate (the value you replaced oae.cam.ac.uk with in the above script)
-* Service Provider Private Key
-  * The corresponding X509 private key (the base64 string from key.pem without any spaces or line-breaks)
- 
-Once you've configured Shibboleth, you should be able to retrieve the necessary metadata (in XML format) at /api/auth/shibboleth/metadata. You can use this to register OAE as a service provider with your IdP.
-(In case of testshib.org, it's this file that you should upload.) 
- 
-**Note:** Although some Shibboleth IdPs pass a bunch of attributes about the logged in users. These will not be used
+Refer to the README in https://github.com/oaeproject/Hilary/tree/master/node_modules/oae-authentication/lib/strategies/shibboleth
 
 ## Google authentication
 
