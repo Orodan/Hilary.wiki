@@ -16,11 +16,13 @@ We are already looking forward to seeing what the institutions will come up! We'
 
 **User tracking**
 
-// TODO
+OAE Ibis introduces a detailed user tracking framework to provide a complete overview of how OAE is being used. Using an integration with a 3rd party service called [Mixpanel](https://mixpanel.com), OAE can now keep track of anything almost all usage-related information: how many users have signed in, how many content items have been created and what is their distribution in visibility, how many comments were added, how many public groups are there and how does this evolve over time, etc.
+
+This provides a solid basis for making product decisions based on real usage data and opens the door to performing A-B testing on new features. In a future release, we will also be providing this information to tenant administrators to give them a complete overview of how and how actively their tenancy is being used.
 
 **Full-text indexing**
 
-// TODO
+Following numerous rounds of performance testing, OAE Ibis brings the long-awaited arrival of full-text indexing and searching. The full content of all uploaded PDF, Office and text files will now be indexed and included in searches, making it a lot easier to find the content you're looking for or discover interesting new content.
 
 **Accessibility improvements**
 
