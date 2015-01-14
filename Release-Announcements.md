@@ -30,9 +30,11 @@ OAE Ibis includes accessibility improvements for the most critical issues that w
 
 **Search improvements**
 
-// TODO
-- Easier users
-- Library searches
+Next to providing full-text searching, OAE Ibis introduces a number of additional search improvements.
+
+When searching for people, there will now be a slight bias towards people from your own institution. This should make it easier to find the people you're looking for, and is only the first step towards making that even easier.
+
+Searches in content and discussion libraries will now also include the text of the comments and discussions posts that have been added, making it easier to find the content item or discussion you're looking for.
 
 #### Try it out
 
