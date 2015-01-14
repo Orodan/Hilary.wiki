@@ -1,3 +1,60 @@
+### OAE Ibis (Version 10 - 14 January 2015)
+
+The Apereo Open Academic Environment (OAE) project team is excited to announce the tenth major release of the Apereo Open Academic Environment; OAE Ibis or OAE 10.
+
+OAE Ibis brings the ability for institutions to completely customise the content and look of their tenant landing page. OAE Ibis also implements a detailed user tracking framework and brings the long-awaited full-text indexing and searching feature. Next to that, OAE Ibis also ships a range of other search improvements and a large number of accessibility improvements.
+
+#### Changelog
+
+**Customisable tenant landing pages**
+
+OAE Ibis makes it possible for institutions to completely customise their tenant landing page, allowing them to appropriately contextualise their tenancy, present themselves and explain the main purpose of the tenancy.
+
+Tenant administrators are able to add any number of text, video and image blocks to the landing page, set their styling and determine their width on different devices, allowing for a fully responsive landing page to be configured. All configured text can also be fully internationalised.
+
+We are already looking forward to seeing what the institutions will come up! We'll definitely be publishing a list of the best ones in an upcoming blog post.
+
+**User tracking**
+
+// TODO
+
+**Full-text indexing**
+
+// TODO
+
+**Accessibility improvements**
+
+As the first step in the process of trying to obtain a WCAG 2.0 accessibility certification for OAE, a full external accessibility of the OAE software has been undertaken by [WebAIM](http://webaim.org). They delivered a review document containing a list of recommended accessibility improvements, which is something we'll be publishing and discussing in an upcoming blog post.
+
+OAE Ibis includes accessibility improvements for the most critical issues that were identified in the review, with more accessibility improvements planned for upcoming releases.
+
+**Search improvements**
+
+// TODO
+- Easier users
+- Library searches
+
+#### Try it out
+
+OAE Ibis can be tried out on the project's QA server at http://oae.oae-qa0.oaeproject.org. It is worth noting that this server is actively used for testing and will be wiped and redeployed every night.
+
+The source code has been tagged with version number 10.0.0 and can be downloaded from the following repositories:
+
+Back-end: https://github.com/oaeproject/Hilary/tree/10.0.0  
+Front-end: https://github.com/oaeproject/3akai-ux/tree/10.0.0
+
+Documentation on how to install the system can be found at https://github.com/oaeproject/Hilary/blob/10.0.0/README.md.
+
+Instruction on how to upgrade an OAE installation from version 9 to version 10 can be found at https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide.
+
+The repository containing all deployment scripts can be found at https://github.com/oaeproject/puppet-hilary.
+
+
+
+***
+
+
+
 ### OAE Heron (Version 9 - 24 September 2014)
 
 The Apereo Open Academic Environment (OAE) project team is extremely proud to announce the next major release of the Apereo Open Academic Environment; OAE Heron or OAE 9.
