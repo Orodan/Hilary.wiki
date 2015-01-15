@@ -1,5 +1,6 @@
 # Table of Contents
 
+1. [Upgrading from OAE 9.2 to 10.0](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-92-to-oae-100)
 1. [Upgrading from OAE 9.1 to 9.2](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-91-to-oae-92)
 2. [Upgrading from OAE 8.0 to 9.0](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-80-to-oae-90)
 3. [Upgrading from OAE 8.0 to 8.0.2](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-80-to-oae-802)
@@ -10,6 +11,14 @@
 8. [Upgrading from OAE 5.0 to OAE 6.0](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-50-to-oae-60)
 8. [Upgrading from OAE 4.4 to OAE 5.0](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-44-to-oae-50)
 9. [Upgrading from OAE 4.3 to OAE 4.4](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-43-to-oae-44)
+
+# Upgrading from OAE 9.2 to OAE 10.0
+
+OAE 10.0 includes some tweaks to the search index. You will have to do the following:
+* Drop your oae search index (e.g., `curl -X DELETE http://localhost:9200/oae`)
+* Update both Hilary and 3akai-ux
+* Ensure Hilary's config.js contains the correct `config.search` settings from the 10.0 release
+* Restart Hilary
 
 # Upgrading from OAE 9.1 to OAE 9.2
 
