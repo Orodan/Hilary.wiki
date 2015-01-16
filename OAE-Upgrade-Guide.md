@@ -16,8 +16,11 @@
 
 OAE 10.0 includes some tweaks to the search index. You will have to do the following:
 * Drop your oae search index (e.g., `curl -X DELETE http://localhost:9200/oae`)
+* Install pdftotext on your PP machines (it's available from poppler-utils)
 * Update both Hilary and 3akai-ux
-* Ensure Hilary's config.js contains the correct `config.search` settings from the 10.0 release
+* Ensure Hilary's config.js is fully synced up. 10.0 introduces changes to:
+  * config.search and
+  * config.previews
 * Restart Hilary
 * Re-index your search index. This can be done from the global admin UI in the maintenance panel
 
