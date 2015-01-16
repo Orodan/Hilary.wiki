@@ -19,6 +19,7 @@ OAE 10.0 includes some tweaks to the search index. You will have to do the follo
 * Update both Hilary and 3akai-ux
 * Ensure Hilary's config.js contains the correct `config.search` settings from the 10.0 release
 * Restart Hilary
+* Re-index your search index. This can be done from the global admin UI in the maintenance panel
 
 # Upgrading from OAE 9.1 to OAE 9.2
 
