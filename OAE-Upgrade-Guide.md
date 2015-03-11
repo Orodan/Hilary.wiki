@@ -2,15 +2,15 @@
 
 1. [Upgrading from OAE 9.2 to 10.0](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-92-to-oae-100)
 1. [Upgrading from OAE 9.1 to 9.2](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-91-to-oae-92)
-2. [Upgrading from OAE 8.0 to 9.0](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-80-to-oae-90)
-3. [Upgrading from OAE 8.0 to 8.0.2](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-80-to-oae-802)
-4. [Upgrading from OAE 7.2 to OAE 8.0](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-72-to-oae-80)
-5. [Upgrading from OAE 7.1 to OAE 7.2](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-71-to-oae-72)
-6. [Upgrading from OAE 6.5 to OAE 7.0](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-65-to-oae-70)
-7. [Upgrading from OAE 6.4 to OAE 6.5](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-64-to-oae-65)
-8. [Upgrading from OAE 5.0 to OAE 6.0](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-50-to-oae-60)
-8. [Upgrading from OAE 4.4 to OAE 5.0](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-44-to-oae-50)
-9. [Upgrading from OAE 4.3 to OAE 4.4](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-43-to-oae-44)
+1. [Upgrading from OAE 8.0 to 9.0](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-80-to-oae-90)
+1. [Upgrading from OAE 8.0 to 8.0.2](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-80-to-oae-802)
+1. [Upgrading from OAE 7.2 to OAE 8.0](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-72-to-oae-80)
+1. [Upgrading from OAE 7.1 to OAE 7.2](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-71-to-oae-72)
+1. [Upgrading from OAE 6.5 to OAE 7.0](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-65-to-oae-70)
+1. [Upgrading from OAE 6.4 to OAE 6.5](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-64-to-oae-65)
+1. [Upgrading from OAE 5.0 to OAE 6.0](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-50-to-oae-60)
+1. [Upgrading from OAE 4.4 to OAE 5.0](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-44-to-oae-50)
+1. [Upgrading from OAE 4.3 to OAE 4.4](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-43-to-oae-44)
 
 # Upgrading from OAE 9.2 to OAE 10.0
 
@@ -279,6 +279,16 @@ OAE 4.4 introduces search indexing and preview processing enhancements that requ
         }
     });
     ```
+
+# Next Release
+
+This is a placeholder for un-released work that has actually been merged to master. All these items are committed to have to be performed for the next OAE release.
+
+## Refresh Memberships Libraries
+
+* There was a fix that improves how libraries are updated when a user leaves a group. To migrate for this fix, you should open up `cqlsh` and run the following CQL command:
+
+  > truncate "LibraryIndex";
 
 # Work In Progress
 
