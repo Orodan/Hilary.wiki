@@ -288,7 +288,11 @@ This is a placeholder for un-released work that has actually been merged to mast
 
 * There was a fix that improves how libraries are updated when a user leaves a group. To migrate for this fix, you should open up `cqlsh` and run the following CQL command:
 
-  > truncate "LibraryIndex";
+```
+cqlsh;
+> use <keyspace>;
+> truncate "LibraryIndex";
+```
 
 # Work In Progress
 
