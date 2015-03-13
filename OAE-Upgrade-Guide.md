@@ -1,5 +1,6 @@
 # Table of Contents
 
+1. [Upgrading from OAE 10.0 to 10.1](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-100-to-oae-101)
 1. [Upgrading from OAE 9.2 to 10.0](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-92-to-oae-100)
 1. [Upgrading from OAE 9.1 to 9.2](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-91-to-oae-92)
 1. [Upgrading from OAE 8.0 to 9.0](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-80-to-oae-90)
@@ -11,6 +12,18 @@
 1. [Upgrading from OAE 5.0 to OAE 6.0](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-50-to-oae-60)
 1. [Upgrading from OAE 4.4 to OAE 5.0](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-44-to-oae-50)
 1. [Upgrading from OAE 4.3 to OAE 4.4](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-43-to-oae-44)
+
+# Upgrading from OAE 10.0 to 10.1
+
+## Refresh Memberships Libraries
+
+* There was a fix that improves how libraries are updated when a user leaves a group. To migrate for this fix, you should open up `cqlsh` and run the following CQL command:
+
+```
+cqlsh;
+> use <keyspace>;
+> truncate "LibraryIndex";
+```
 
 # Upgrading from OAE 9.2 to OAE 10.0
 
@@ -284,15 +297,7 @@ OAE 4.4 introduces search indexing and preview processing enhancements that requ
 
 This is a placeholder for un-released work that has actually been merged to master. All these items are committed to have to be performed for the next OAE release.
 
-## Refresh Memberships Libraries
 
-* There was a fix that improves how libraries are updated when a user leaves a group. To migrate for this fix, you should open up `cqlsh` and run the following CQL command:
-
-```
-cqlsh;
-> use <keyspace>;
-> truncate "LibraryIndex";
-```
 
 # Work In Progress
 
