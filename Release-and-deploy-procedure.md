@@ -107,3 +107,5 @@ cd /var/log/rsyslog
 tail -f app0-....local0.log | ./filter-bunyan
 
 In case something goes wrong and you can't see an immediate fix for it, try and revert to the previous release. This can be done by restoring the previous version numbers in puppet-hilary and repeating the release procedure.
+
+Update the Release Upgrade Guide in case there were any instructions under the "Next Release" section.
