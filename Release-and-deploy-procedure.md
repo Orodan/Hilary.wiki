@@ -19,6 +19,7 @@ On release0 do:
     * It will add a commit that takes the shrinkwrap file back out so the latest dependencies can be pulled in during development
     * It will push the commits and tag to GitHub
       At this point you will have to provide your GitHub username and password
+ * Once everything is pushed to github, TravisCI will do its thing. See TravisCI section below for continuation on Hilary
 
 ## 3akai-ux
 The release process for 3akai-ux is very similar, on release0:
@@ -34,7 +35,7 @@ The release process for 3akai-ux is very similar, on release0:
     * It will create a tag that points to the new commit
     * It will push the commit and tag to GitHub
       At this point you will have to provide your GitHub username and password
-
+ * Once everything is pushed to github, TravisCI will do its thing. See TravisCI section below for continuation on 3akai-ux
 
 ## Travis CI
 
