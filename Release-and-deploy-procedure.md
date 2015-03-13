@@ -1,68 +1,109 @@
-This document attempts to outline the steps that are needed to cut a release and then get it deployed on the production environment.
-It is accurate as of the 21st of January 2014.
+This document attempts to outline the steps that are needed to cut a release and then get it deployed on the production environment. It is accurate as of the 13th of March 2015
 
-# Packaging
-
-Packaging the `Hilary` and `3akai-ux` codebases should happen on a similar machine as where they will be hosted from.
-We have a `unit0` machine available for this specific case.
+# Cutting the tag
 
 ## Hilary
 
-On unit0 do:
+On release0 do:
  * cd /opt
  * rm -rf oae
  * puppet agent -t
- * stop hilary service
+ * stop the hilary service: `service hilary stop`
  * run the tests in `/opt/oae` with `grunt test` (ensure that there are no failures. If they are you should be able to explain thoroughly why that is the case)
- * clear out the `/opt/oae` directory (things like log files, target, previous releases, ..)
- * run the release script (`bin/release -spv 4.0.0`)
-    * This will run npm-shrinkwrap, package everything up, create a tarball, hash the tarball and put the results in a `dist` directory
-    * Read the output of the script to know what it does next
-    * It will add a commit that bumps the version in package.json and add a commit that removes the npm shrinkwrap, ensure that these are present and push them to github
-    * The tar.gz file will contain the node version that it has been compiled with. This is thus the version of node you should go with on production
-
-You can now update your puppet scripts with your new package information.
-The hash (see the generated txt file) should be set into `puppet-hilary/environments/production/hiera/common.json` and the package name can be changed as well.
-
-You should upload the hash file and tarball into the `oae-release` bucket on amazon S3.
-This can be done with:
-  s3cmd put dist/hilary-4.0.0-....tar.gz s3://oae-release/oae-4.0.0./hilary-4.0.0...tar.gz
-  s3cmd put dist/hilary-4.0.0-....txt s3://oae-release/oae-4.0.0./hilary-4.0.0-...txt
-
-The puppet scripts will pull it down from S3 and verify the source is intact by doing a checksum and verifying it with the hash.
-
+ * clear out the `/opt/oae` directory (things like log files, target, previous releases, ..): `git reset --hard HEAD`
+ * run the release script (`bin/release -s -v 10.1.1`)
+    * It will add a commit that:
+       - bumps the version in `package.json`
+       - run `npm shrinkwrap`
+    * It will create a tag that points to the new commit
+    * It will add a commit that takes the shrinkwrap file back out so the latest dependencies can be pulled in during development
+    * It will push the commits and tag to GitHub
+      At this point you will have to provide your GitHub username and password
 
 ## 3akai-ux
-The release process for 3akai-ux is very similar, on unit0:
- * ensure there is no build file, run npm install
- * run bin/release -spv 4.0.0
-    * This will package, minimize and optimize the UI assets
-    * This will produce a tar.gz for the UI which can be dealt with in the same way as Hilary
- * You will have to manually create the 4.0.0 tag and push it to Github
+The release process for 3akai-ux is very similar, on release0:
+ * cd /opt
+ * rm -rf 3akai-ux
+ * puppet agent -t
+ * stop the hilary service: `service hilary stop`
+ * cd /opt/3akai-ux
+ * run npm install
+ * run bin/release -s -v 10.1.1
+    * It will add a commit that:
+       - bumps the version in package.json
+    * It will create a tag that points to the new commit
+    * It will push the commit and tag to GitHub
+      At this point you will have to provide your GitHub username and password
 
 
-# Deploying
+## Travis CI
 
-Update your puppetmaster's puppet-hilary to the latest version
+For both Hilary and 3akai-ux, travis will:
+ - Run the unit and integration tests (if there are known intermittent failures in the tests, you might want to replace the test script with `/bin/true`)
+ - If successful:
+   - (UI only:) Minify all static assets
+   - Create a tarball that includes the code and all (node) dependencies
+   - Upload the tarball to Amazon S3 to the `oae-releases` bucket
+The generated tarball will include:
+ - The tagname (e.g., `10.1.1`)
+ - The node version on which the tests were run (e.g., `0.10.30`)
+
+# Verifying releases on QA
+
+On QA's puppet master node we configure a single QA machine (say qa0) to test run the release by configuring `environments/qa/hiera/qa0.json` with:
+```
+"app_install_method": "archive",
+"app_install_config": {
+    "version_major_minor": "10.1",
+    "version_patch": "1",
+    "version_nodejs": "0.10.30"
+},
+"app_ui_path": "/opt/3akai-ux/optimized",
+
+"ux_root_dir": "/opt/3akai-ux",
+"ux_install_method": "archive",
+"ux_install_config": {
+    "version_major_minor": "10.1",
+    "version_patch": "1"
+}
+```
+
+Go to QA0 and run the nightly (`/opt/scripts/nightly.sh`) or do the following:
+```
+service hilary stop
+service nginx stop
+cd /opt
+rm -rf 3akai-ux
+rm -rf oae
+puppet agent -t
+```
+
+Test. Now test it again.
+
+# Rolling releases out on production
+
+Read the [Upgrade Guide notes](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#next-release) for the new release and make sure you know if there's anything that needs to happen *before or after* you roll out the release. If there are no notes, it might be worth pinging the development team whether they've forgotten to put them in the wiki.
+
+Update the version numbers in puppet-hilary's production environment. Push your changes to the oaeproject GitHub repository. Do NOT pull it on the production puppet master node. The deploy script will do this for you.
+
+Performing the actual roll-out can be done by:
+ * ssh-ing into the `bastion` node
+ * cd'ing into the `oae-fabric` folder
+ * running `fab cluster.oae.upgrade`
+
+This will:
+ * Try upgrading a single node that isn't user-facing (`pp0`)
+ * If all goes well it will:
+   - Upgrade all other non-user-facing app nodes (`activity`, `pp`)
+   - Upgrade half of the REST serving nodes (`app0`, `app1`)
+ * If all goes well it will:
+   - Upgrade web0
+ * If all goes well it will:
+   - Upgrade the remaining REST serving nodes (`app2`, `app3`)
+
 
 It's usually a good idea to tail the logs on the `syslog` node (in another terminal) and tail the logs to see what is going on
 cd /var/log/rsyslog
-tail -f pp0-....local0.log | ./filter-bunyan
+tail -f app0-....local0.log | ./filter-bunyan
 
-SSH into the bastion node as the deploy user
-You'll see the oae-fabric repository in ~, cd into it
-Run `fab list` to see what it does
-
-Start with the preview processor nodes:
-fab -H pp0 upgrade
-
-When you get the error `/tmp/hilary_backup` exists from a previous upgrade, purge it first` you will need to run:
-fab -H pp0 hilary.purge_clean_backup
-fab -H pp0 ui.purge_clean_backup
-Re-run with
-fab -H pp0 upgrade:force_hilary_clean,force_ui_clea
-
-Check that it came back up OK and the logs don't indicate anything to troublesome.
-If so, do it for pp1 and pp2
-fab -H pp1,pp2 upgrade
-
+In case something goes wrong and you can't see an immediate fix for it, try and revert to the previous release. This can be done by restoring the previous version numbers in puppet-hilary and repeating the release procedure.
