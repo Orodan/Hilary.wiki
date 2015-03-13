@@ -1,7 +1,7 @@
 * [Release Announcements](https://github.com/oaeproject/Hilary/wiki/Release-Announcements)
 * Documentation
     * [Installation](https://github.com/oaeproject/Hilary/blob/master/README.md)
-    * [Release and deploy](https://github.com/oaeproject/Hilary/wiki/Release-and-deploy-procedure) (draft)
+    * [Release and deploy](https://github.com/oaeproject/Hilary/wiki/Release-and-deploy-procedure)
     * [Upgrade Guide](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide)
     * Administration
         * Tasks
