@@ -33,21 +33,19 @@ The release process for 3akai-ux is very similar, on release0:
     * It will add a commit that:
        - bumps the version in package.json
     * It will create a tag that points to the new commit
-    * It will push the commit and tag to GitHub
-      At this point you will have to provide your GitHub username and password
+    * It will push the commit and tag to GitHub. At this point you will have to provide your GitHub username and password
  * Once everything is pushed to github, TravisCI will do its thing. See TravisCI section below for continuation on 3akai-ux
 
 ## Travis CI
 
 For both Hilary and 3akai-ux, travis will:
- - Run the unit and integration tests (if there are known intermittent failures in the tests, you might want to replace the test script with `/bin/true`)
- - If successful:
-   - (UI only:) Minify all static assets
-   - Create a tarball that includes the code and all (node) dependencies
-   - Upload the tarball to Amazon S3 to the `oae-releases` bucket
-The generated tarball will include:
- - The tagname (e.g., `10.1.1`)
- - The node version on which the tests were run (e.g., `0.10.30`)
+ * Run the unit and integration tests (if there are known intermittent failures in the tests, you might want to replace the test script with `/bin/true`)
+ * If successful:
+   * (UI only:) Minify all static assets
+   * Create a tarball that includes the code and all (node) dependencies
+   * Upload the tarball to Amazon S3 to the `oae-releases` bucket. The generated tarball will include:
+     * The tag name (e.g., `10.1.1`)
+     * The node version on which the tests were run (e.g., `0.10.30`)
 
 # Verifying releases on QA
 
