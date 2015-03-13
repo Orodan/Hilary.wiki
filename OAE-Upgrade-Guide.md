@@ -13,7 +13,7 @@
 1. [Upgrading from OAE 4.4 to OAE 5.0](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-44-to-oae-50)
 1. [Upgrading from OAE 4.3 to OAE 4.4](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-43-to-oae-44)
 
-# Upgrading from OAE 10.0 to 10.1
+# Upgrading from OAE 10.0 to OAE 10.1
 
 ## Refresh Memberships Libraries
 
