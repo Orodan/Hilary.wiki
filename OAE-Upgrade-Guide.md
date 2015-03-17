@@ -303,6 +303,10 @@ This is a placeholder for un-released work that has actually been merged to mast
 
 This is a placeholder for un-released works in progress that will require migration when they are finally released. None of these steps need to be completed until they appear under an actual upgrade section.
 
+## Google authentication
+
+We're now using Google's recommended Google+ endpoint. This does require you to enable `Google+ integration` in the [Google Developers Console](console.developers.google.com) for the API key that you're using in OAE.
+
 ## Shibboleth
 
 * OAE now requires you to run the [Shibboleth SP](https://wiki.shibboleth.net/confluence/display/SHIB2/NativeSPConfiguration) software in combination with [Apache httpd](http://httpd.apache.org/).
