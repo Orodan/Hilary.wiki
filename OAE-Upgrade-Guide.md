@@ -43,7 +43,7 @@ OAE 10.0 includes some tweaks to the search index. You will have to do the follo
 
 Run the migration script that will truncate the `LibraryIndex` table. It will be rebuilt on-the-fly:
 
-    `cqlsh -k <keyspace> -f etc/migration/9.1-to-9.2/truncate-libraries.cql`
+    cqlsh -k <keyspace> -f etc/migration/9.1-to-9.2/truncate-libraries.cql
 
 It's important that you run this script *after* you've upgraded all your app servers to 9.2.0.
 
@@ -57,7 +57,7 @@ Unfortunately, Facebook has made a breaking change to their API which breaks how
 
 Run the migration script that will add a `previews` column to the `Folders` column family on one of your database nodes:
 
-  `cqlsh -k <keyspace> -f etc/migration/8.0-to-9.0/folders.cql3`
+  cqlsh -k <keyspace> -f etc/migration/8.0-to-9.0/folders.cql3
 
 Run the migration script that will add a `created` and `createdBy` column to the `Principals` column family from a Hilary folder:
 
@@ -302,6 +302,14 @@ This is a placeholder for un-released work that has actually been merged to mast
 # Work In Progress
 
 This is a placeholder for un-released works in progress that will require migration when they are finally released. None of these steps need to be completed until they appear under an actual upgrade section.
+
+## Deleting Groups
+
+It is now possible to delete groups in the system. To support this, there is a data migration that must be run:
+
+    cqlsh -k <keyspace> -f etc/migration/10.0-to-10.1/migration.cql3
+
+It's important that you run this script *after* you've upgraded all your app servers to 10.1.
 
 ## Google authentication
 
