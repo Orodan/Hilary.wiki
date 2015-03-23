@@ -11,7 +11,7 @@ On release0 do:
  * stop the hilary service: `service hilary stop`
  * run the tests in `/opt/oae` with `grunt test` (ensure that there are no failures. If they are you should be able to explain thoroughly why that is the case)
  * clear out the `/opt/oae` directory (things like log files, target, previous releases, ..): `git reset --hard HEAD`
- * run the release script (`bin/release -s -v 10.1.1`)
+ * run the release script (`bin/release -s -r origin -v 10.1.1`)
     * It will add a commit that:
        - bumps the version in `package.json`
        - run `npm shrinkwrap`
@@ -29,7 +29,7 @@ The release process for 3akai-ux is very similar, on release0:
  * stop the hilary service: `service hilary stop`
  * cd /opt/3akai-ux
  * run npm install
- * run bin/release -s -v 10.1.1
+ * run bin/release -s -r origin -v 10.1.1
     * It will add a commit that:
        - bumps the version in package.json
     * It will create a tag that points to the new commit
