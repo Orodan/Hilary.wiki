@@ -1,5 +1,6 @@
 # Table of Contents
 
+1. [Upgrading from OAE 10.1 to 10.2](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-101-to-oae-102)
 1. [Upgrading from OAE 10.0 to 10.1](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-100-to-oae-101)
 1. [Upgrading from OAE 9.2 to 10.0](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-92-to-oae-100)
 1. [Upgrading from OAE 9.1 to 9.2](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-91-to-oae-92)
@@ -12,6 +13,12 @@
 1. [Upgrading from OAE 5.0 to OAE 6.0](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-50-to-oae-60)
 1. [Upgrading from OAE 4.4 to OAE 5.0](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-44-to-oae-50)
 1. [Upgrading from OAE 4.3 to OAE 4.4](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-43-to-oae-44)
+
+# Upgrading from OAE 10.1 to OAE 10.2
+
+## Google authentication
+
+We're now using Google's recommended Google+ endpoint. This does require you to enable `Google+ integration` in the [Google Developers Console](console.developers.google.com) for the API key that you're using.
 
 # Upgrading from OAE 10.0 to OAE 10.1
 
@@ -310,16 +317,3 @@ It is now possible to delete groups in the system. To support this, there is a d
     cqlsh -k <keyspace> -f etc/migration/10.0-to-10.1/migration.cql3
 
 It's important that you run this script *after* you've upgraded all your app servers to 10.1.
-
-## Google authentication
-
-We're now using Google's recommended Google+ endpoint. This does require you to enable `Google+ integration` in the [Google Developers Console](console.developers.google.com) for the API key that you're using in OAE.
-
-## Shibboleth
-
-* OAE now requires you to run the [Shibboleth SP](https://wiki.shibboleth.net/confluence/display/SHIB2/NativeSPConfiguration) software in combination with [Apache httpd](http://httpd.apache.org/).
-* See wiki doc (TODO)
-
-## CAS Attribute mapping
-
-* The templating engine for CAS attribute mappings has changed. Change `<%= displayName %>` to `{displayName}`
