@@ -18,7 +18,7 @@
 
 ## Google authentication
 
-We're now using Google's recommended Google+ endpoint. This does require you to enable `Google+ integration` in the [Google Developers Console](console.developers.google.com) for the API key that you're using.
+We're now using Google's recommended Google+ endpoint. This does require you to enable `Google+ integration` in the [Google Developers Console](http://console.developers.google.com) for the API key that you're using.
 
 # Upgrading from OAE 10.0 to OAE 10.1
 
