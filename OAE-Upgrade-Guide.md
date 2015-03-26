@@ -1,5 +1,6 @@
 # Table of Contents
 
+1. [Upgrading from OAE 10.2 to 10.3](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-102-to-oae-103)
 1. [Upgrading from OAE 10.1 to 10.2](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-101-to-oae-102)
 1. [Upgrading from OAE 10.0 to 10.1](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-100-to-oae-101)
 1. [Upgrading from OAE 9.2 to 10.0](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-92-to-oae-100)
@@ -13,6 +14,24 @@
 1. [Upgrading from OAE 5.0 to OAE 6.0](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-50-to-oae-60)
 1. [Upgrading from OAE 4.4 to OAE 5.0](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-44-to-oae-50)
 1. [Upgrading from OAE 4.3 to OAE 4.4](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-43-to-oae-44)
+
+# Upgrading from OAE 10.2 to OAE 10.3
+
+## Deleting groups
+
+It is now possible to delete groups in the system. To support this, you will have to do a couple of things.
+Before performing the upgrade:
+ - drop your search index by executing the following against your ElasticSearch REST layer:
+
+    `curl -X DELETE http://localhost:9200/oae`
+
+After having perform the upgrade:
+ - Run a data migration:
+
+    `cqlsh -k <keyspace> -f etc/migration/10.1-to-10.2/migration.cql3`
+
+   Note that the migration script is in the incorrect folder. This was an oversight when cutting the release.
+ - Re-index your search index. This can be done from the global admin UI in the maintenance panel
 
 # Upgrading from OAE 10.1 to OAE 10.2
 
@@ -309,11 +328,3 @@ This is a placeholder for un-released work that has actually been merged to mast
 # Work In Progress
 
 This is a placeholder for un-released works in progress that will require migration when they are finally released. None of these steps need to be completed until they appear under an actual upgrade section.
-
-## Deleting Groups
-
-It is now possible to delete groups in the system. To support this, there is a data migration that must be run:
-
-    cqlsh -k <keyspace> -f etc/migration/10.0-to-10.1/migration.cql3
-
-It's important that you run this script *after* you've upgraded all your app servers to 10.1.
