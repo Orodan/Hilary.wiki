@@ -25,7 +25,7 @@ Before performing the upgrade:
 
     `curl -X DELETE http://localhost:9200/oae`
 
-After having perform the upgrade:
+After having performed the upgrade:
  - Run a data migration:
 
     `cqlsh -k <keyspace> -f etc/migration/10.1-to-10.2/migration.cql3`
