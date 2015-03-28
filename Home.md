@@ -23,6 +23,7 @@
     * Development
         * [Deleting all your data](https://github.com/oaeproject/Hilary/wiki/Deleting-all-your-data-(DEV-TESTING-ONLY!))
 * Proposals
+    * [API Versioning](https://github.com/oaeproject/Hilary/wiki/API-Versioning)
     * [Live Activity Streams](https://github.com/oaeproject/Hilary/wiki/Live-Activity-Streams) (Push Notifications)
     * Integration
         * [Server to Server (S2S)](https://github.com/oaeproject/Hilary/wiki/Integration:-Server-to-Server)
