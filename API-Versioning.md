@@ -25,3 +25,17 @@ Conventions we should try and adhere to:
 * We should have an API that reports earliest supported version, though it may not be useful to enumerate all versions that have existed between the earliest supported version and the latest version
 * The file that communicates the "earliest supported version" should also be use-able by a linting utility that will help warn about the existence of conditional handling that we are free to fully deprecate
 
+#### Testing
+
+* Our standard `oae-rest` client utility should be updated to take in an API version
+* In a perfect world, I think we should be able to checkout a tag of the code-base, and run the unit tests of past versions of the app against the most recent version of the app with an API version set
+  * Such a process may wind up being too time-consuming to run before releases
+* It may suffice to, in situations where unit tests need to be changed for updated logic, we instead write targeted tests that ensure backward compatibility in those areas
+
+#### Communicating Versioning to the API
+
+* Whatever is chosen should not complicate deployment procedures. It shouldn't require any changes to `nginx.conf` to regularly support new versions of the API, and it shouldn't require any dedicated servers
+* Some options:
+  * We should investigate the use of Accept header parameters in express (e.g., `Accept: application/json; version=10.4`)
+  * Something like `Accept: application/vnd.oae.v10.4+json`, while unfortunately ugly, may suffice in place of using a base URI
+  * If express can easily allow us to convert `/api/v10.1/...` into `/api/...` and resume regular route processing with version metadata in context, that would be a less ideal option
