@@ -7,6 +7,7 @@
         * Tasks
             * [Rebuilding your search index](https://github.com/oaeproject/Hilary/wiki/Rebuilding-Your-Search-Index)
             * [Reprocessing previews](https://github.com/oaeproject/Hilary/wiki/Reprocessing-Previews)
+            * [Switching to unity and redirects](https://github.com/oaeproject/Hilary/wiki/Domain-Switch-and-Redirects)
     * Design
         * [Activity API](https://github.com/oaeproject/Hilary/wiki/Activity-API)
         * [Authentication](https://github.com/oaeproject/Hilary/wiki/Authentication)
