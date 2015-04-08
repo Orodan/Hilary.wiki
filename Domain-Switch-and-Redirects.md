@@ -18,6 +18,8 @@ On web class;
  * If puppet didn't do it restart nginx `service nginx restart`
 There should be no downtime except for the fraction of a second that nginx is restarting.
 
+On all Hilary servers run puppet to pick up change of web_domain so admin interface functions correctly;
+
 ## Procedure for moving a tenancy to unity.
 On puppetmaster alter puppet config;
  * `cd /etc/puppet/puppet-hilary/environments/production/hiera/`
