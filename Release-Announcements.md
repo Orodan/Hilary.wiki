@@ -8,7 +8,7 @@ OAE Jack Snipe brings a wide range of new features and capabilities, including g
 
 **Group Profiles**
 
-OAE Jack Snipe introduces group profile pages, allowing for groups to be better contextualised and presented to non-members. A group profile page contains a description of the group, ensuring that the subject and goal of the group is clear to the visitor. Group profile pages also contain a public activity feed, showcasing the recent activity that has taken place in the group. Next to that, the group profile page also contains a list of featured members, providing an idea of the people involved in the group.
+OAE Jack Snipe brings group profile pages, allowing for groups to be better contextualised and presented to non-members. A group profile page contains a description of the group, ensuring that the subject and goal of the group is clear to the visitor. Group profile pages also contain a public activity feed, showcasing the recent activity that has taken place in the group. Next to that, the group profile page also contains a list of featured members, providing an idea of the people involved in the group.
 
 Group profiles are anticipated to be especially useful when browsing and discovering public or joinable groups, but will also provide convenient additional context when visiting groups you're already a member of.
 
