@@ -8,7 +8,7 @@ OAE Jack Snipe brings a wide range of new features and capabilities, including g
 
 **Group Profiles**
 
-OAE Jack Snipe brings group profile pages, allowing for groups to be better contextualised and presented to non-members. A group profile page contains a description of the group, ensuring that the subject and goal of the group is clear to the visitor. Group profile pages also contain a public activity feed, showcasing the recent activity that has taken place in the group. Next to that, the group profile page also contains a list of featured members, providing an idea of the people involved in the group.
+OAE Jack Snipe brings group profile pages, allowing for groups to be better contextualised and presented to non-members. A group profile page contains a description of the group, ensuring that the subject and goal of the group is clear to the visitor, a public activity feed, showcasing the recent activity that has taken place in the group, and a list of featured members, providing an idea of the people involved in the group.
 
 Group profiles are anticipated to be especially useful when browsing and discovering public or joinable groups, but will also provide convenient additional context when visiting groups you're already a member of.
 
@@ -22,7 +22,7 @@ Recent usage feedback has indicated a need for allowing people to edit a collabo
 
 Therefore, OAE Jack Snipe introduces an editor role for collaborative documents. Users and groups with the editor role will be able to edit the collaborative document without being able to manage it (delete, manage access, etc.)
 
-**Improved item display**
+**List items**
 
 Up until Apereo OAE 10, the display of list item titles was limited to a single line of text. As space was limited, this often meant that the title was cut off too quickly, making it difficult to identify an item.
 
@@ -30,7 +30,7 @@ OAE Jack Snipe ensures that all list items (libraries, search, etc.) will displa
 
 **Mobile login**
 
-On mobile devices, there will no longer be a need to sign in every time a tenant is visited. A session will now be remembered for up to 30 days, ensuring that OAE and its activity feed can quickly and easily be accessed.
+On mobile devices, there will no longer be a need to sign in every time a user visits their tenant. A session will now be remembered for up to 30 days, ensuring that OAE and its activity feed can be accessed quickly and easily.
 
 **REST API improvements**
 
