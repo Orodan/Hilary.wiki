@@ -32,7 +32,7 @@ OAE Jack Snipe ensures that all list items (libraries, search, etc.) will displa
 
 On mobile devices, there will no longer be a need to sign in every time a tenant is visited. A session will now be remembered for up to 30 days, ensuring that OAE and its activity feed can quickly and easily be accessed.
 
-**REST API improvements
+**REST API improvements**
 
 As easy-to-use and well documented REST APIs have always been a critical part of the OAE architecture, OAE Jack Snipe introduces a range of REST API enhancements.
 
