@@ -1,6 +1,6 @@
 # Table of Contents
 
-1. [Upgrading Elasticsearch from 1.1.1 to 1.5.2](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-elasticsearch-1.1.1-to-1.5.2)
+1. [Upgrading Elasticsearch from 1.1.1 to 1.5.2](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-elasticsearch-111-to-152)
 1. [Upgrading from OAE 10.2 to 10.3](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-102-to-oae-103)
 1. [Upgrading from OAE 10.1 to 10.2](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-101-to-oae-102)
 1. [Upgrading from OAE 10.0 to 10.1](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-100-to-oae-101)
