@@ -1,5 +1,6 @@
 # Table of Contents
 
+1. [Upgrading Elasticsearch from 1.1.1 to 1.5.2](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-elasticsearch-1.1.1-to-1.5.2)
 1. [Upgrading from OAE 10.2 to 10.3](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-102-to-oae-103)
 1. [Upgrading from OAE 10.1 to 10.2](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-101-to-oae-102)
 1. [Upgrading from OAE 10.0 to 10.1](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-100-to-oae-101)
@@ -14,6 +15,16 @@
 1. [Upgrading from OAE 5.0 to OAE 6.0](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-50-to-oae-60)
 1. [Upgrading from OAE 4.4 to OAE 5.0](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-44-to-oae-50)
 1. [Upgrading from OAE 4.3 to OAE 4.4](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-43-to-oae-44)
+
+# Upgrading from Elasticsearch 1.1.1 to 1.5.2
+
+1. Delete the search index (curl -X DELETE http://localhost:9200/oae)
+2. Stop elasticsearch
+3. Uninstall elasticsearch
+4. Install elasticsearch 1.5.2 (we do this through puppet)
+5. Ensure the new elasticsearch service is running
+6. Restart an app server so the search schema gets re-created
+7. Trigger a reindex operation (This can be done from the administration UI > Maintenance > Search)
 
 # Upgrading from OAE 10.2 to OAE 10.3
 
