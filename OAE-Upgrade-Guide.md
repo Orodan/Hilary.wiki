@@ -1,5 +1,6 @@
 # Table of Contents
 
+1. [Upgrading from OAE 11.0 to 11.1](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-110-to-oae-111)
 1. [Upgrading Elasticsearch from 1.1.1 to 1.5.2](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-elasticsearch-111-to-152)
 1. [Upgrading from OAE 10.2 to 10.3](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-102-to-oae-103)
 1. [Upgrading from OAE 10.1 to 10.2](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-101-to-oae-102)
@@ -15,6 +16,12 @@
 1. [Upgrading from OAE 5.0 to OAE 6.0](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-50-to-oae-60)
 1. [Upgrading from OAE 4.4 to OAE 5.0](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-44-to-oae-50)
 1. [Upgrading from OAE 4.3 to OAE 4.4](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-43-to-oae-44)
+
+# Upgrading from OAE 11.0 to OAE 11.1
+
+1. Upgrade Hilary and 3akai-ux as usual
+2. Upgrade Etherpad to [9e9207d8b6091375017aba122eb8c3db0fb10e8a](https://github.com/ether/etherpad-lite/commit/9e9207d8b6091375017aba122eb8c3db0fb10e8a)
+3. Run the `etc/tasks/deleteEtherpadSessions.js` script
 
 # Upgrading from Elasticsearch 1.1.1 to 1.5.2
 
