@@ -345,4 +345,4 @@ This is a placeholder for un-released work that has actually been merged to mast
 
 This is a placeholder for un-released works in progress that will require migration when they are finally released. None of these steps need to be completed until they appear under an actual upgrade section.
 
-* Run CQL3 script `/etc/migration/11.2-to-11.3/migration.cql3`
+* Run CQL3 script `/etc/migration/11.2-to-11.3/migration.cql3` (https://github.com/oaeproject/Hilary/pull/1202)
