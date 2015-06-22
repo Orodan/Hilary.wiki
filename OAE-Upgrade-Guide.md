@@ -341,8 +341,8 @@ OAE 4.4 introduces search indexing and preview processing enhancements that requ
 
 This is a placeholder for un-released work that has actually been merged to master. All these items are committed to have to be performed for the next OAE release.
 
-
-
 # Work In Progress
 
 This is a placeholder for un-released works in progress that will require migration when they are finally released. None of these steps need to be completed until they appear under an actual upgrade section.
+
+* Run CQL3 script `/etc/migration/11.2-to-11.3/migration.cql3`
