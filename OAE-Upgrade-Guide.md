@@ -17,6 +17,10 @@
 1. [Upgrading from OAE 4.4 to OAE 5.0](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-44-to-oae-50)
 1. [Upgrading from OAE 4.3 to OAE 4.4](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-43-to-oae-44)
 
+# Upgrading from OAE 11.2 to OAE 11.3
+
+* There is a new YouTube API Key that must be configured in order to work with the new YouTube APIs. This can be configured in the administrative console `Configuration` section under `OAE Preview Processor > YouTube Configuration`
+
 # Upgrading from OAE 11.0 to OAE 11.1
 
 1. Upgrade Hilary and 3akai-ux as usual
