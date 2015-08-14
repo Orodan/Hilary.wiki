@@ -350,4 +350,41 @@ This is a placeholder for un-released work that has actually been merged to mast
 
 This is a placeholder for un-released works in progress that will require migration when they are finally released. None of these steps need to be completed until they appear under an actual upgrade section.
 
-* Run CQL3 script `/etc/migration/11.2-to-11.3/migration.cql3` (https://github.com/oaeproject/Hilary/pull/1202)
+## Inviting Guests
+
+This version introduces a number of significant features:
+
+ * The ability to assign an email domain to a tenant to allow tenants to have "ownership" over an email domain
+ * The ability to search users by an exact match of their email address
+ * Verification of the authenticity of email address by using a verification email when someone creates / changes their email address
+ * The ability to share with people VIA their email address, regardless of whether or not they have an account in the system yet
+
+### Schema Upgrades
+
+To facilitate an upgrade to these versions, you should do the following:
+
+1. Use CQLSH to perform the migration that adds the `emailDomain` property to the `Tenants` table:
+
+    `cqlsh -3 -k oae -f etc/migration/11.3-12.0/migration.cql3`
+
+2. Upgrade the Hilary and 3akai-ux code to 12.0 servers, but do not start the Hilary service
+
+3. Run the node.js script to build the Cassandra email address index used to look up users by email:
+
+    `node etc/migration/11.3-12.0/mapped-emails.js`
+
+    Use `node etc/migration/11.3-12.0/mapped-emails.js --help` to see all usage information
+
+4. Start your Hilary service(s) as usual
+
+5. Re-index your elasticsearch index from the global administrative panel
+
+### New Configurations
+
+**Email Domain**
+
+Please note the addition of the following new tenant attribute: `emailDomain`. If you browse to the global administrative UI and inspect the list of tenants, you will see a new "Email Domain" which can be configured for each tenant. This email domain matches as a suffix (e.g., configuring `cam.ac.uk` matches all of `*.cam.ac.uk` email address) to determine which tenant a user is redirected to when they accept an email invitation to the system.
+
+**Guest Tenant**
+
+Please note the addition of a guest tenant. This tenant can be used by users who don't have an official affiliation with a tenant owner in the system. You may want to configure the authentication, skin and name of this tenant to match what your instance wants for a public collaboration space. If you do not want users to have an account in this space, please disable authentication to this space.
