@@ -16,6 +16,7 @@
         * [Authz API](https://github.com/oaeproject/Hilary/wiki/Authz-API)
         * [Config API](https://github.com/oaeproject/Hilary/wiki/Config-API)
         * [Content API](https://github.com/oaeproject/Hilary/wiki/Content-API)
+        * [Inviting Guests](https://github.com/oaeproject/Hilary/wiki/Inviting-Guests)
         * [Search](https://github.com/oaeproject/Hilary/wiki/Search)
         * [Tenants API](https://github.com/oaeproject/Hilary/wiki/Tenants-API)
         * [Visibility Matrices](https://github.com/oaeproject/Hilary/wiki/Visibility-Matrices)
