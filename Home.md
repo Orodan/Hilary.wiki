@@ -31,3 +31,4 @@
     * Integration
         * [Server to Server (S2S)](https://github.com/oaeproject/Hilary/wiki/Integration:-Server-to-Server)
         * [SSO Redirect](https://github.com/oaeproject/Hilary/wiki/Integration:-SSO-Redirect)
+    * [Inviting Guests](https://github.com/oaeproject/Hilary/wiki/Inviting-Guests)
