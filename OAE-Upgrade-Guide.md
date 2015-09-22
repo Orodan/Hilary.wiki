@@ -363,7 +363,7 @@ This version introduces a number of significant features:
 
 To facilitate an upgrade to these versions, you should do the following:
 
-1. Use CQLSH to perform the migration that adds the `emailDomain` property to the `Tenants` table:
+1. Use CQLSH to perform the migration that adds the `emailDomain` and `countryCode` property to the `Tenants` table:
 
     `cqlsh -3 -k oae -f etc/migration/11.3-12.0/migration.cql3`
 
@@ -384,6 +384,10 @@ To facilitate an upgrade to these versions, you should do the following:
 **Email Domain**
 
 Please note the addition of the following new tenant attribute: `emailDomain`. If you browse to the global administrative UI and inspect the list of tenants, you will see a new "Email Domain" which can be configured for each tenant. This email domain matches as a suffix (e.g., configuring `cam.ac.uk` matches all of `*.cam.ac.uk` email address) to determine which tenant a user is redirected to when they accept an email invitation to the system.
+
+**Country Code**
+
+Please note the addition of the following new tenant attribute: `countryCode`. If you browse to the global administrative UI and inspect the list of tenants, you will see a new "Country" which can be configured for each tenant. This country is only used for aesthetic purposes, maybe if you wanted to display a list of tenants outside the system, you could show a flag!
 
 **Guest Tenant**
 
