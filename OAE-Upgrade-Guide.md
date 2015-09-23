@@ -1,5 +1,6 @@
 # Table of Contents
 
+1. [Upgrading from OAE 11.3 to 12.0](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-113-to-oae-120)
 1. [Upgrading from OAE 11.2 to 11.3](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-112-to-oae-113)
 1. [Upgrading from OAE 11.0 to 11.1](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-110-to-oae-111)
 1. [Upgrading Elasticsearch from 1.1.1 to 1.5.2](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-elasticsearch-111-to-152)
@@ -17,6 +18,61 @@
 1. [Upgrading from OAE 5.0 to OAE 6.0](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-50-to-oae-60)
 1. [Upgrading from OAE 4.4 to OAE 5.0](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-44-to-oae-50)
 1. [Upgrading from OAE 4.3 to OAE 4.4](https://github.com/oaeproject/Hilary/wiki/OAE-Upgrade-Guide#upgrading-from-oae-43-to-oae-44)
+
+# Upgrading from OAE 11.3 to OAE 12.0
+
+OAE 12 is a major upgrade that introduces a number of significant features:
+
+ * The ability to assign an email domain to a tenant to allow tenants to have "ownership" over an email domain
+ * The ability to search users by an exact match of their email address
+ * Verification of the authenticity of email address by using a verification email when someone creates / changes their email address
+ * The ability to share with people VIA their email address, regardless of whether or not they have an account in the system yet
+
+### System Configuration File Upgrades
+
+**config.js**
+
+Please note the addition of 2 new properties: `guestTenantAlias` and `guestTenantHost`. The `guestTenantAlias` is the tenant alias that will be treated as the "Guest Tenant" for the system. If a tenant with the specified alias does not exist yet, it will be automatically created with the host set in `guestTenantHost`. After the server starts up and the tenant is created, you can update all guest tenant properties like a normal tenant in the Global Administrative UI after you have started up an app server with the OAE 12 code
+
+**nginx.conf**
+
+Please note the changes to the `nginx.conf` between 11.3 and 12.0. In 12.0, the url `https://my.oae.site/me` no longer exists, it is changed to `https://my.oae.site/`
+
+### Schema Upgrades
+
+To facilitate an upgrade to OAE 12, you should do the following:
+
+1. Use CQLSH to perform the migration that adds the `emailDomain` and `countryCode` property to the `Tenant` table:
+
+    `cqlsh -3 -k oae -f etc/migration/11.3-12.0/migration.cql3`
+
+2. Upgrade the Hilary and 3akai-ux code to version 12.0
+
+3. Shut down Hilary on one of the app servers, and run the node.js script to build the Cassandra email address index used to look up users by email:
+
+    `node etc/migration/11.3-12.0/mapped-emails.js`
+
+    Use `node etc/migration/11.3-12.0/mapped-emails.js --help` to see all usage information
+
+4. Restart the Hilary service
+
+5. Re-index your elasticsearch index from the global administrative panel
+
+### New Admin Configurations
+
+The following configuration will be available in the Global Admin UI after the system has been upgrade. Depending on the service level provided to the tenancies, you may want to co-ordinate a process to configure tenants immediately after deployment is completed as part of the upgrade process:
+
+**Email Domain**
+
+Please note the addition of the following new tenant attribute: `emailDomain`. If you browse to the global administrative UI and inspect the list of tenants, you will see a new "Email Domain" which can be configured for each tenant. This email domain matches as a suffix (e.g., configuring `cam.ac.uk` matches all of `*.cam.ac.uk` email address) to determine which tenant a user is redirected to when they are accepting an email invitation to the system.
+
+**Country Code**
+
+Please note the addition of the following new tenant attribute: `countryCode`. If you browse to the global administrative UI and inspect the list of tenants, you will see a new "Country" which can be configured for each tenant. This country is only used for aesthetic purposes, maybe if you wanted to display a list of tenants outside the system, you could show a flag!
+
+**Guest Tenant**
+
+Please note the addition of a "Guest Tenant". This tenant can be used by users who don't have an official affiliation with a tenant owner in the system. You may want to configure the authentication, skin and name of this tenant to match what your instance wants for a public collaboration space. If you do not want users to have an account in this space, please disable authentication to this space.
 
 # Upgrading from OAE 11.2 to OAE 11.3
 
@@ -349,46 +405,3 @@ This is a placeholder for un-released work that has actually been merged to mast
 # Work In Progress
 
 This is a placeholder for un-released works in progress that will require migration when they are finally released. None of these steps need to be completed until they appear under an actual upgrade section.
-
-## Inviting Guests
-
-This version introduces a number of significant features:
-
- * The ability to assign an email domain to a tenant to allow tenants to have "ownership" over an email domain
- * The ability to search users by an exact match of their email address
- * Verification of the authenticity of email address by using a verification email when someone creates / changes their email address
- * The ability to share with people VIA their email address, regardless of whether or not they have an account in the system yet
-
-### Schema Upgrades
-
-To facilitate an upgrade to these versions, you should do the following:
-
-1. Use CQLSH to perform the migration that adds the `emailDomain` and `countryCode` property to the `Tenants` table:
-
-    `cqlsh -3 -k oae -f etc/migration/11.3-12.0/migration.cql3`
-
-2. Upgrade the Hilary and 3akai-ux code to 12.0 servers, but do not start the Hilary service
-
-3. Run the node.js script to build the Cassandra email address index used to look up users by email:
-
-    `node etc/migration/11.3-12.0/mapped-emails.js`
-
-    Use `node etc/migration/11.3-12.0/mapped-emails.js --help` to see all usage information
-
-4. Start your Hilary service(s) as usual
-
-5. Re-index your elasticsearch index from the global administrative panel
-
-### New Configurations
-
-**Email Domain**
-
-Please note the addition of the following new tenant attribute: `emailDomain`. If you browse to the global administrative UI and inspect the list of tenants, you will see a new "Email Domain" which can be configured for each tenant. This email domain matches as a suffix (e.g., configuring `cam.ac.uk` matches all of `*.cam.ac.uk` email address) to determine which tenant a user is redirected to when they accept an email invitation to the system.
-
-**Country Code**
-
-Please note the addition of the following new tenant attribute: `countryCode`. If you browse to the global administrative UI and inspect the list of tenants, you will see a new "Country" which can be configured for each tenant. This country is only used for aesthetic purposes, maybe if you wanted to display a list of tenants outside the system, you could show a flag!
-
-**Guest Tenant**
-
-Please note the addition of a guest tenant. This tenant can be used by users who don't have an official affiliation with a tenant owner in the system. You may want to configure the authentication, skin and name of this tenant to match what your instance wants for a public collaboration space. If you do not want users to have an account in this space, please disable authentication to this space.
