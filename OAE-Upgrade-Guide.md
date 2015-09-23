@@ -58,9 +58,9 @@ To facilitate an upgrade to OAE 12, you should do the following:
 
 5. Re-index your elasticsearch index from the global administrative panel
 
-### New Admin Configurations
+### Global Administrative UI Configurations
 
-The following configuration will be available in the Global Admin UI after the system has been upgrade. Depending on the service level provided to the tenancies, you may want to co-ordinate a process to configure tenants immediately after deployment is completed as part of the upgrade process:
+The following configurations will be available in the Global Administrative UI after the system has been upgrade. Depending on the service level provided to your tenancies, you may wish to co-ordinate a process to configure tenants immediately after deployment is completed as part of the upgrade process:
 
 **Email Domain**
 
