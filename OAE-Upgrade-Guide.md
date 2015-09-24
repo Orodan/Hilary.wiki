@@ -40,6 +40,12 @@ Please note the changes to the `nginx.conf` between 11.3 and 12.0. In 12.0, the 
 
 For backward compatibility, it is recommended to add a redirect rule to redirect all traffic from `/me/*` to `/*`. This is to ensure backward compatibility. [Click here](https://github.com/oaeproject/puppet-hilary/pull/171/files#diff-56066dd5d5580989d85e9e0dffc9e85e) to see a sample change made for the Unity production environment.
 
+**Infrastructure considerations**
+
+Please note that prior to OAE 12.0, it was not necessary to enable the ability for application nodes (Hilary nodes that serve user requests) to send email. Now, with the introduction of email verification, it is important that your application nodes are configured and tested to successfully send mail.
+
+To ensure this is working as expected, log in to your deployed version of OAE 12.0 and set/change an email address in a user profile. A verification email should be sent to the new email address.
+
 ### Schema Upgrades
 
 To facilitate an upgrade to OAE 12, you should do the following:
