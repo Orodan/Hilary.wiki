@@ -38,6 +38,8 @@ Please note the addition of 2 new properties: `guestTenantAlias` and `guestTenan
 
 Please note the changes to the `nginx.conf` between 11.3 and 12.0. In 12.0, the url `https://my.oae.site/me` no longer exists, it is changed to `https://my.oae.site/`
 
+For backward compatibility, it is recommended to add a redirect rule to redirect all traffic from `/me/*` to `/*`. This is to ensure backward compatibility. [Click here](https://github.com/oaeproject/puppet-hilary/pull/171/files#diff-56066dd5d5580989d85e9e0dffc9e85e) to see a sample change made for the Unity production environment.
+
 ### Schema Upgrades
 
 To facilitate an upgrade to OAE 12, you should do the following:
@@ -56,7 +58,7 @@ To facilitate an upgrade to OAE 12, you should do the following:
 
 4. Restart the Hilary service
 
-5. Re-index your elasticsearch index from the global administrative panel
+5. [Rebuild your elasticsearch index data](https://github.com/oaeproject/Hilary/wiki/Rebuilding-Your-Search-Index)
 
 ### Global Administrative UI Configurations
 
