@@ -52,15 +52,15 @@ To facilitate an upgrade to OAE 12, you should do the following:
 
 1. Use CQLSH to perform the migration that adds the `emailDomain` and `countryCode` property to the `Tenant` table:
 
-    `cqlsh -3 -k oae -f etc/migration/11.3-12.0/migration.cql3`
+    `cqlsh -3 -k oae -f etc/migration/11.3-to-12.0/migration.cql3`
 
 2. Upgrade the Hilary and 3akai-ux code to version 12.0
 
 3. Shut down Hilary on one of the app servers, and run the node.js script to build the Cassandra email address index used to look up users by email:
 
-    `node etc/migration/11.3-12.0/mapped-emails.js`
+    `node etc/migration/11.3-to-12.0/mapped-emails.js`
 
-    Use `node etc/migration/11.3-12.0/mapped-emails.js --help` to see all usage information
+    Use `node etc/migration/11.3-to-12.0/mapped-emails.js --help` to see all usage information
 
 4. Restart the Hilary service
 
