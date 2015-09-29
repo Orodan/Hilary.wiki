@@ -30,7 +30,7 @@ Therefore, OAE Kingfisher offers a significantly enhanced search experience in w
 
 **Navigation improvements**
 
-OAE Kingfisher introduces a number of navigation improvements, which should significantly enhance the overall experience. For example, a better top navigation has been put in place for mobile devices and users now automatically land on their personal activity feed when they go to the system, resulting in less clicks overall and more direct access to the information they're looking for.
+OAE Kingfisher introduces a number of navigation improvements, which should significantly enhance the overall experience. For example, a better top navigation has been put in place for mobile devices and users now automatically land on their personal activity feed when going to the system, resulting in less clicks overall and more direct access to the information they're looking for.
 
 **Delete users**
 
