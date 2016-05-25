@@ -1,36 +1,45 @@
-# Creating backups
+## Creating backups
 
 Mostly automatic through puppet and the duplicity module
 
-# Restoring backups
+## Restoring Cassandra backups
 
-The following outlines how production backups can be restored on the staging nodes.
+The following outlines how production database backups can be restored on the staging nodes.
 
 What you will need:
- * The encryption key that was used to encrypt the backups
- * An AWS access/secret key that has READ/LIST privilege on the Amazon S3 bucket where the backups are stored
+ * The encryption key that was used to encrypt the backups. All key IDs in this doc are examples.
+ * An AWS access/secret key that has READ/LIST privilege on the Amazon S3 bucket where the backups are stored.
 
+On each Cassandra node;
 
-On db0:
-1. Import the private key:
+1. Install required restore tools, which are not included by default in staging.
   ```
-  gpg --import key-for-backups.pvt
+  # apt-get install python-pip duplicity
+  # pip install boto
+  ```
+
+2. Import the private key.
+  ```
+  # gpg --import key-for-backups.pvt
   gpg: keyring `/root/.gnupg/secring.gpg' created
   gpg: key 281CF39B: public key "Backup Key <backups@oaeproject.org>" imported
   gpg: Total number processed: 1
   gpg:               imported: 1  (RSA: 1)
   ```
 
-2. Verify if you have all the correct credentials
+3. Verify if you have all the correct credentials.
   ```
-  gpg --list-keys
+  # gpg --list-keys
   /root/.gnupg/pubring.gpg
   ------------------------
   pub   2048R/281CF39B 2013-06-22
   uid                  Backup Key <backups@oaeproject.org>
   sub   2048R/D2E4C1E2 2013-06-22
 
-  AWS_ACCESS_KEY_ID=<aws key id> AWS_SECRET_ACCESS_KEY=<aws secret access key> duplicity --s3-use-new-style --encrypt-key=D2E4C1E2 list-current-files s3+http://oae-cassandra-backup/db0/cassandra
+  # export AWS_ACCESS_KEY_ID=<aws key id>
+  # export AWS_SECRET_ACCESS_KEY=<aws secret access key>
+  # export encryptkey=<backup private key>
+  # duplicity --s3-use-new-style --encrypt-key=${encryptkey} list-current-files s3+http://oae-cassandra-backup/db0/cassandra
   Import of duplicity.backends.sshbackend Failed: No module named paramiko
   Import of duplicity.backends.giobackend Failed: No module named gio
   Synchronizing remote metadata to local cache...
@@ -65,15 +74,24 @@ On db0:
   ..
   ```
   If you get to to this point it means we're fully setup to pull down the data from S3.
-3. Stop Cassandra on all the db nodes
-4. Blow away all the data, commitlogs and saved caches:
-   ```
-   rm -rf /data/cassandra/data/*
-   rm -rf /var/lib/cassandra/*
-   ```
-5. Stop puppet so it doesn't restart cassandra on you
-6. On each node restore the files
+
+4. Stop Cassandra AND puppet agent on all the db nodes, otherwise the puppet agent will restart Cassandra.
+  ```
+  # service puppet stop
+  # service dse stop
+  ```
+
+5. Blow away all the data, commitlogs and saved caches:
+  ```
+  # rm -rf /data/cassandra/data/* /var/lib/cassandra/*
+  ```
+
+6. Restore the files
    e.g.: on db0
-   ```
-  AWS_ACCESS_KEY_ID=<aws key id> AWS_SECRET_ACCESS_KEY=<aws secret access key> duplicity --s3-use-new-style --encrypt-key=D2E4C1E2 restore s3+http://oae-cassandra-backup/db1/cassandra /data/cassandra/data
-   ```
+  ```
+  # export AWS_ACCESS_KEY_ID=<aws key id>
+  # export AWS_SECRET_ACCESS_KEY=<aws secret access key>
+  # export encryptkey=<backup private key>
+  # duplicity --s3-use-new-style --encrypt-key=${encryptkey} restore s3+http://oae-cassandra-backup/db0/cassandra /data/cassandra/data
+  ```
+Note: To interact with the restored staging with a browser you'll likely need to adjust nginx's config.
