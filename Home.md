@@ -10,6 +10,7 @@
             * [Switching to unity and redirects](https://github.com/oaeproject/Hilary/wiki/Domain-Switch-and-Redirects)
             * [Nagios Hilary errors](https://github.com/oaeproject/Hilary/wiki/Nagios---Hilary-errors)
             * [Activity-cache replication](https://github.com/oaeproject/Hilary/wiki/activity-cache-replication)
+            * [Common production tasks/issues](https://github.com/oaeproject/Hilary/wiki/Common-production-tasks-issues)
     * Design
         * [Activity API](https://github.com/oaeproject/Hilary/wiki/Activity-API)
         * [Authentication](https://github.com/oaeproject/Hilary/wiki/Authentication)
